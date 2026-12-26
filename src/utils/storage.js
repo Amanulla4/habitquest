@@ -1,357 +1,260 @@
+import { getDateKey } from './date'
+import { calculateLevel } from './xp'
+
+
 const STORAGE_KEY = 'habitquest_save'
+const OLD_VERSION_KEY = 'habitquest_save_before_v2'
+const UNREADABLE_KEY = 'habitquest_save_unreadable'
+
+export const SAVE_VERSION = 2
+
+const MAX_NUMBER = 1000000000
 
 
 /*
 =========================================
-GET TODAY KEY
+SAFE VALUE HELPERS
 =========================================
 */
 
-export const getTodayKey = () => {
+function toNumber(value, fallback) {
+  const number = Number(value)
 
-  const now = new Date()
+  if (value === null || !Number.isFinite(number) || number < 0) {
+    return fallback
+  }
 
-  const year =
-    now.getFullYear()
+  return Math.min(number, MAX_NUMBER)
+}
 
-  const month =
-    String(
-      now.getMonth() + 1
-    ).padStart(2, '0')
 
-  const day =
-    String(
-      now.getDate()
-    ).padStart(2, '0')
+function toText(value, fallback = '') {
+  if (typeof value === 'string') {
+    return value
+  }
 
-  return year + '-' + month + '-' + day
+  return typeof value === 'number' ? String(value) : fallback
+}
+
+
+function toDateKey(value) {
+  const isDateKey =
+    typeof value === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value)
+
+  return isDateKey ? value : null
+}
+
+
+function toObjects(value) {
+  return Array.isArray(value)
+    ? value.filter(
+        (item) =>
+          item !== null &&
+          typeof item === 'object' &&
+          !Array.isArray(item)
+      )
+    : []
 }
 
 
 /*
 =========================================
-DEFAULT GAME STATE
+MIGRATE QUEST
+
+Version 1 only stored completed: true,
+without the day. Weekly and weekday
+quests need that day to know when to
+open again, so it is recovered from the
+history, or from the last played day.
 =========================================
 */
 
-export const defaultGameState = {
+function migrateQuest(quest, index, history, lastPlayedDate) {
+  const migrated = {
+    ...quest,
+    id: quest.id ?? 'quest-' + index,
+    icon: toText(quest.icon, '🎯'),
+    title: toText(quest.title, 'Quest'),
+    subtitle: toText(quest.subtitle),
+    category: toText(quest.category, 'Other'),
+    difficulty: toText(quest.difficulty, 'Medium'),
+    frequency: toText(
+      quest.frequency,
+      quest.isDaily === false ? '' : 'Daily'
+    ),
+    xp: toNumber(quest.xp, 0),
+    gold: toNumber(quest.gold, 0),
+    completed: Boolean(quest.completed),
+    lastCompletedDate: toDateKey(quest.lastCompletedDate),
+  }
 
-  quests: [],
+  if (migrated.completed && !migrated.lastCompletedDate) {
+    const lastEntry = history.find(
+      (entry) => entry.questId === quest.id
+    )
 
-  level: 1,
+    migrated.lastCompletedDate =
+      toDateKey(lastEntry?.date) ?? lastPlayedDate
+  }
 
-  xp: 0,
+  return migrated
+}
 
-  gold: 0,
 
-  currentStreak: 0,
+/*
+=========================================
+MIGRATE SAVE
 
-  bestStreak: 0,
+Accepts any older save and returns the
+current shape. Unknown fields are kept.
+=========================================
+*/
 
-  lastCompletionDate: null,
+export function migrateSave(saved, now = new Date()) {
+  const lastPlayedDate =
+    toDateKey(saved.lastPlayedDate) ?? getDateKey(now)
 
-  lastPlayedDate:
-    getTodayKey(),
+  const history = toObjects(saved.history).map((entry) => ({
+    ...entry,
+    title: toText(entry.title),
+    icon: toText(entry.icon),
+    category: toText(entry.category),
+    difficulty: toText(entry.difficulty),
+    date: toText(entry.date),
+    xp: toNumber(entry.xp, 0),
+    gold: toNumber(entry.gold, 0),
+  }))
 
-  history: [],
+  const progress = calculateLevel(
+    toNumber(saved.xp, 0),
+    Math.max(1, Math.floor(toNumber(saved.level, 1)))
+  )
 
-  unlockedAchievements: [],
+  const currentStreak = toNumber(saved.currentStreak, 0)
 
+  const unlockedAchievements = Array.isArray(
+    saved.unlockedAchievements
+  )
+    ? saved.unlockedAchievements.filter(
+        (id) => typeof id === 'string'
+      )
+    : []
+
+  return {
+    ...saved,
+    version: SAVE_VERSION,
+    playerName: toText(saved.playerName).trim() || 'Aman',
+    quests: toObjects(saved.quests).map((quest, index) =>
+      migrateQuest(quest, index, history, lastPlayedDate)
+    ),
+    level: progress.level,
+    xp: progress.xp,
+    gold: toNumber(saved.gold, 0),
+    currentStreak,
+    bestStreak: Math.max(
+      currentStreak,
+      toNumber(saved.bestStreak, 0)
+    ),
+    lastCompletionDate: toDateKey(saved.lastCompletionDate),
+    lastPlayedDate,
+    history,
+    unlockedAchievements: [...new Set(unlockedAchievements)],
+  }
 }
 
 
 /*
 =========================================
 LOAD GAME
+
+Before anything is overwritten, the raw
+text of an old or unreadable save is
+copied to a second key.
 =========================================
 */
 
 export function loadGame() {
+  let raw = null
 
   try {
+    raw = localStorage.getItem(STORAGE_KEY)
 
-    const saved =
-      localStorage.getItem(
-        STORAGE_KEY
-      )
-
-
-    if (!saved) {
-
+    if (!raw) {
       return null
-
     }
 
+    const saved = JSON.parse(raw)
 
-    const parsed =
-      JSON.parse(saved)
-
-
-    return {
-
-      ...defaultGameState,
-
-      ...parsed,
-
-      history:
-        Array.isArray(
-          parsed.history
-        )
-          ? parsed.history
-          : [],
-
+    if (
+      saved === null ||
+      typeof saved !== 'object' ||
+      Array.isArray(saved)
+    ) {
+      throw new Error('Save is not an object')
     }
 
+    const migrated = migrateSave(saved)
+
+    if (saved.version !== SAVE_VERSION) {
+      localStorage.setItem(OLD_VERSION_KEY, raw)
+    }
+
+    return migrated
   } catch (error) {
+    console.error('Failed to load HabitQuest save:', error)
 
-    console.error(
-      'Failed to load HabitQuest save:',
-      error
-    )
+    try {
+      if (raw) {
+        localStorage.setItem(UNREADABLE_KEY, raw)
+      }
+    } catch (backupError) {
+      console.error('Failed to back up save:', backupError)
+    }
 
     return null
-
   }
-
 }
 
 
 /*
 =========================================
 SAVE GAME
+
+Skips the write when nothing changed, so
+two open tabs do not keep triggering
+each other.
 =========================================
 */
 
-export function saveGame(
-  gameState
-) {
-
+export function saveGame(game) {
   try {
+    const next = JSON.stringify(game)
 
-    localStorage.setItem(
-
-      STORAGE_KEY,
-
-      JSON.stringify({
-
-        ...gameState,
-
-        lastPlayedDate:
-          getTodayKey(),
-
-      })
-
-    )
-
+    if (localStorage.getItem(STORAGE_KEY) !== next) {
+      localStorage.setItem(STORAGE_KEY, next)
+    }
   } catch (error) {
-
-    console.error(
-      'Failed to save HabitQuest:',
-      error
-    )
-
+    console.error('Failed to save HabitQuest:', error)
   }
-
 }
 
 
 /*
 =========================================
-RESET DAILY QUESTS
+LISTEN FOR SAVES FROM ANOTHER TAB
 =========================================
 */
 
-export function resetDailyQuests(
-  quests
-) {
-
-  return quests.map(
-    (quest) => {
-
-      if (
-        quest.isDaily === false
-      ) {
-
-        return quest
-
-      }
-
-
-      return {
-
-        ...quest,
-
-        completed: false,
-
-      }
-
+export function subscribeToSaves(onChange) {
+  const handleStorage = (event) => {
+    if (event.key === STORAGE_KEY && event.newValue) {
+      onChange()
     }
-  )
-
-}
-
-
-/*
-=========================================
-PREPARE GAME FOR TODAY
-=========================================
-*/
-
-export function prepareGameForToday(
-  game
-) {
-
-  if (!game) {
-
-    return null
-
   }
 
+  window.addEventListener('storage', handleStorage)
 
-  const today =
-    getTodayKey()
-
-
-  const lastPlayed =
-    game.lastPlayedDate
-
-
-  /*
-  SAME DAY
-  */
-
-  if (
-    !lastPlayed ||
-    lastPlayed === today
-  ) {
-
-    return {
-
-      ...game,
-
-      lastPlayedDate:
-        today,
-
-    }
-
-  }
-
-
-  /*
-  NEW DAY
-  */
-
-  return {
-
-    ...game,
-
-    quests:
-      resetDailyQuests(
-        game.quests
-      ),
-
-    lastPlayedDate:
-      today,
-
-  }
-
-}
-
-
-/*
-=========================================
-ADD HISTORY ENTRY
-=========================================
-*/
-
-export function addHistoryEntry(
-  history,
-  quest
-) {
-
-  const today =
-    getTodayKey()
-
-
-  const entry = {
-
-    id:
-      quest.id + '-' + today,
-
-    questId:
-      quest.id,
-
-    title:
-      quest.title,
-
-    icon:
-      quest.icon,
-
-    category:
-      quest.category,
-
-    difficulty:
-      quest.difficulty,
-
-    xp:
-      quest.xp,
-
-    gold:
-      quest.gold,
-
-    date:
-      today,
-
-    completedAt:
-      new Date().toISOString(),
-
-  }
-
-
-  /*
-  Prevent duplicate history
-  for the same quest on the
-  same day.
-  */
-
-  const alreadyExists =
-    history.some(
-      (item) =>
-        item.questId ===
-          quest.id &&
-        item.date ===
-          today
-    )
-
-
-  if (alreadyExists) {
-
-    return history
-
-  }
-
-
-  return [
-
-    entry,
-
-    ...history,
-
-  ]
-
-}
-
-
-/*
-=========================================
-CLEAR GAME
-=========================================
-*/
-
-export function clearGame() {
-
-  localStorage.removeItem(
-    STORAGE_KEY
-  )
-
+  return () =>
+    window.removeEventListener('storage', handleStorage)
 }

@@ -5,35 +5,23 @@ import {
   getAchievementProgress,
 } from '../utils/achievements'
 
-import {
-  loadGame,
-} from '../utils/storage'
+import { useGame } from '../context/GameContext'
 
 
 function Achievements() {
 
-  const game =
-    loadGame()
-
-  const unlockedAchievements =
-    Array.isArray(
-      game?.unlockedAchievements
-    )
-      ? game.unlockedAchievements
-      : []
-
-  const history =
-    Array.isArray(game?.history)
-      ? game.history
-      : []
+  const {
+    history,
+    unlockedAchievements,
+    currentStreak,
+    level,
+  } = useGame().game
 
   const stats = {
     completedQuestCount:
       history.length,
-    currentStreak:
-      game?.currentStreak ?? 0,
-    level:
-      game?.level ?? 1,
+    currentStreak,
+    level,
   }
 
   const unlockedCount =

@@ -1,0 +1,83 @@
+import {
+  completeQuest,
+  createQuest,
+  deleteQuest,
+  prepareGameForToday,
+  updateQuest,
+} from '../utils/game'
+
+
+/*
+=========================================
+APPLY ONE ACTION TO THE GAME
+
+Every action carries the time it
+happened, which keeps this pure.
+=========================================
+*/
+
+function applyAction(game, action) {
+  switch (action.type) {
+    case 'complete-quest':
+      return completeQuest(game, action.questId, action.now)
+
+    case 'create-quest':
+      return { game: createQuest(game, action.quest) }
+
+    case 'update-quest':
+      return {
+        game: updateQuest(game, action.quest, action.now),
+      }
+
+    case 'delete-quest':
+      return { game: deleteQuest(game, action.questId) }
+
+    default:
+      return { game }
+  }
+}
+
+
+export function gameReducer(state, action) {
+  if (action.type === 'dismiss-notice') {
+    return {
+      ...state,
+      notices: state.notices.filter(
+        (notice) => notice.id !== action.noticeId
+      ),
+    }
+  }
+
+  if (action.type === 'replace-game') {
+    return {
+      ...state,
+      game: prepareGameForToday(action.game, action.now),
+    }
+  }
+
+  /*
+  The day is checked before every action,
+  so a tap just after midnight counts for
+  the new day.
+  */
+
+  const today = prepareGameForToday(state.game, action.now)
+  const result = applyAction(today, action)
+  const notices = result.notices ?? []
+
+  if (result.game === state.game && notices.length === 0) {
+    return state
+  }
+
+  return {
+    game: result.game,
+    notices: [
+      ...state.notices,
+      ...notices.map((notice, index) => ({
+        ...notice,
+        id: state.nextNoticeId + index,
+      })),
+    ],
+    nextNoticeId: state.nextNoticeId + notices.length,
+  }
+}

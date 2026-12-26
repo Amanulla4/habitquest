@@ -29,3 +29,29 @@ export function addXp(currentXp, currentLevel, amount) {
     currentLevel
   )
 }
+
+
+/*
+=========================================
+LEVEL TITLES (highest first)
+=========================================
+*/
+
+const LEVEL_TITLES = [
+  { level: 30, title: 'Legendary' },
+  { level: 20, title: 'Master' },
+  { level: 15, title: 'Elite' },
+  { level: 10, title: 'Veteran' },
+  { level: 5, title: 'Skilled' },
+  { level: 3, title: 'Apprentice' },
+  { level: 1, title: 'Novice' },
+]
+
+
+export function getLevelTitle(level) {
+  const match = LEVEL_TITLES.find(
+    (item) => level >= item.level
+  )
+
+  return match ? match.title : 'Novice'
+}

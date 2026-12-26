@@ -4,57 +4,6 @@
   gap: 24px;
 }
 
-/* NOTIFICATIONS */
-
-.level-up-message,
-.streak-message {
-  position: fixed;
-  z-index: 200;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 14px 22px;
-  border-radius: 14px;
-  font-size: 13px;
-  font-weight: 800;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-  animation: notificationIn 0.3s ease;
-}
-
-.level-up-message {
-  top: 85px;
-  border: 1px solid rgba(245, 184, 46, 0.45);
-  background: linear-gradient(135deg, #24194f, #151d42);
-  color: var(--gold);
-}
-
-.streak-message {
-  top: 140px;
-  border: 1px solid rgba(255, 107, 53, 0.4);
-  background: linear-gradient(135deg, #3a1c2b, #17152f);
-  color: #ff9b62;
-}
-
-.milestone-message {
-  top: 140px;
-  border: 1px solid rgba(245, 184, 46, 0.55);
-  background: linear-gradient(135deg, #3a2c0f, #1f1608);
-  color: var(--gold);
-  box-shadow:
-    0 15px 40px rgba(0, 0, 0, 0.4),
-    0 0 25px rgba(245, 184, 46, 0.25);
-}
-
-@keyframes notificationIn {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-15px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(1);
-  }
-}
-
 /* HEADER */
 
 .dashboard-header {
@@ -691,13 +640,6 @@
   .daily-progress-card {
     padding: 14px;
   }
-
-  .level-up-message,
-  .streak-message {
-    width: max-content;
-    max-width: 90%;
-    text-align: center;
-  }
 }
 
 /* =========================================
@@ -828,27 +770,6 @@
 }
 
 /* =========================================
-   STREAK MILESTONE EFFECT
-========================================= */
-.milestone-message {
-  animation:
-    notificationIn 0.3s ease,
-    milestoneGlow 1.8s ease-in-out infinite;
-}
-@keyframes milestoneGlow {
-  0%,
-  100% {
-    box-shadow:
-      0 15px 40px rgba(0, 0, 0, 0.4),
-      0 0 20px rgba(245, 184, 46, 0.2);
-  }
-  50% {
-    box-shadow:
-      0 15px 40px rgba(0, 0, 0, 0.4),
-      0 0 35px rgba(245, 184, 46, 0.5);
-  }
-}
-/* =========================================
    STREAK FLAME ANIMATION
 ========================================= */
 .streak-flame {
@@ -892,11 +813,6 @@
    STREAK MOBILE
 ========================================= */
 @media (max-width: 700px) {
-  .milestone-message {
-    top: 125px;
-    font-size: 11px;
-    padding: 12px 16px;
-  }
   .streak-progress-card {
     padding: 17px;
   }
@@ -910,26 +826,5 @@
   }
   .next-milestone strong {
     font-size: 11px;
-  }
-}
-
-/* =========================================
-   ACHIEVEMENT MESSAGE
-========================================= */
-.achievement-message {
-  top: 195px;
-  border: 1px solid rgba(139, 77, 255, 0.5);
-  background: linear-gradient(135deg, #2a1a4a, #16102e);
-  color: var(--purple);
-  box-shadow:
-    0 15px 40px rgba(0, 0, 0, 0.4),
-    0 0 25px rgba(139, 77, 255, 0.3);
-}
-
-@media (max-width: 700px) {
-  .achievement-message {
-    top: 168px;
-    font-size: 11px;
-    padding: 12px 16px;
   }
 }

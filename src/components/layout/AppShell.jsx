@@ -2,6 +2,11 @@ import { NavLink } from 'react-router-dom'
 
 import './AppShell.css'
 
+import Notices from './Notices'
+
+import { useGame } from '../../context/GameContext'
+import { getLevelTitle } from '../../utils/xp'
+
 const navigation = [
   { icon: '🏠', label: 'Home', path: '/' },
   { icon: '⚔️', label: 'Quests', path: '/quests' },
@@ -11,8 +16,12 @@ const navigation = [
 ]
 
 function AppShell({ children }) {
+  const { playerName, level, gold } = useGame().game
+
   return (
     <div className="app-shell">
+      <Notices />
+
       {/* Desktop Sidebar */}
       <aside className="sidebar">
         <div className="brand">
@@ -45,8 +54,10 @@ function AppShell({ children }) {
             <div className="avatar">🧙</div>
 
             <div className="player-info">
-              <strong>Aman</strong>
-              <span>Level 1 • Novice</span>
+              <strong>{playerName}</strong>
+              <span>
+                Level {level} • {getLevelTitle(level)}
+              </span>
             </div>
 
             <button className="settings-button">⚙️</button>
@@ -68,7 +79,7 @@ function AppShell({ children }) {
 
             <div className="currency">
               <span>🪙</span>
-              <strong>0</strong>
+              <strong>{gold}</strong>
             </div>
           </div>
         </header>

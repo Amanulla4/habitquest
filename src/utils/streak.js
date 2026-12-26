@@ -1,53 +1,14 @@
+import {
+  getDateKey,
+  getYesterdayKey,
+} from './date'
+
+
 /*
 =========================================
 STREAK UTILITIES
 =========================================
 */
-
-export function getDateKey(date = new Date()) {
-  const year = date.getFullYear()
-
-  const month = String(
-    date.getMonth() + 1
-  ).padStart(2, '0')
-
-  const day = String(
-    date.getDate()
-  ).padStart(2, '0')
-
-  return year + '-' + month + '-' + day
-}
-
-
-/*
-=========================================
-GET YESTERDAY KEY
-=========================================
-*/
-
-export function getYesterdayKey() {
-  const yesterday = new Date()
-
-  yesterday.setDate(
-    yesterday.getDate() - 1
-  )
-
-  return getDateKey(yesterday)
-}
-
-
-/*
-=========================================
-CHECK IF DATE IS YESTERDAY
-=========================================
-*/
-
-export function isYesterday(dateString) {
-  return (
-    dateString ===
-    getYesterdayKey()
-  )
-}
 
 
 /*
@@ -85,9 +46,10 @@ UPDATE STREAK
 
 export function updateStreak(
   currentStreak,
-  lastCompletionDate
+  lastCompletionDate,
+  now = new Date()
 ) {
-  const today = getDateKey()
+  const today = getDateKey(now)
 
   /*
   FIRST COMPLETION
@@ -103,10 +65,13 @@ export function updateStreak(
 
   /*
   ALREADY COMPLETED TODAY
+
+  (>= also covers a player who
+  travelled to an earlier time zone)
   */
 
   if (
-    lastCompletionDate ===
+    lastCompletionDate >=
     today
   ) {
     return {
@@ -121,9 +86,8 @@ export function updateStreak(
   */
 
   if (
-    isYesterday(
-      lastCompletionDate
-    )
+    lastCompletionDate ===
+    getYesterdayKey(now)
   ) {
     return {
       currentStreak:
@@ -143,6 +107,29 @@ export function updateStreak(
     currentStreak: 1,
     lastCompletionDate: today,
   }
+}
+
+
+/*
+=========================================
+ACTIVE STREAK
+
+What the streak is worth right now. It
+drops to 0 once a full day was missed.
+=========================================
+*/
+
+export function getActiveStreak(
+  currentStreak,
+  lastCompletionDate,
+  now = new Date()
+) {
+  const isAlive =
+    Boolean(lastCompletionDate) &&
+    lastCompletionDate >=
+      getYesterdayKey(now)
+
+  return isAlive ? currentStreak : 0
 }
 
 

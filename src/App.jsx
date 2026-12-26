@@ -4,6 +4,7 @@ import {
   Route,
 } from 'react-router-dom'
 
+import GameProvider from './context/GameProvider'
 import AppShell from './components/layout/AppShell'
 import Dashboard from './components/dashboard/Dashboard'
 import History from './pages/History'
@@ -12,16 +13,18 @@ import NotFound from './pages/NotFound'
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppShell>
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/journey" element={<History />} />
-          <Route path="/character" element={<Achievements />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </AppShell>
-    </BrowserRouter>
+    <GameProvider>
+      <BrowserRouter>
+        <AppShell>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/journey" element={<History />} />
+            <Route path="/character" element={<Achievements />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </AppShell>
+      </BrowserRouter>
+    </GameProvider>
   )
 }
 
