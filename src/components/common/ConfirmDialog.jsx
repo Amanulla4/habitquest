@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
-
 import './ConfirmDialog.css'
+
+import { useEscapeKey } from '../../hooks/useEscapeKey'
 
 
 function ConfirmDialog({
@@ -11,18 +11,7 @@ function ConfirmDialog({
   onConfirm,
   onCancel,
 }) {
-  useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        onCancel()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () =>
-      document.removeEventListener('keydown', handleKeyDown)
-  }, [onCancel])
+  useEscapeKey(onCancel)
 
 
   return (

@@ -13,7 +13,9 @@
 .habit-modal {
   width: min(560px, 100%);
   max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 25px;
   border: 1px solid rgba(139, 77, 255, 0.3);
   border-radius: 22px;
@@ -33,7 +35,7 @@
 
 .habit-modal-header .eyebrow {
   color: var(--purple);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.6px;
 }
@@ -90,7 +92,7 @@
 
 .form-group label {
   color: var(--text-muted);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.3px;
   text-transform: uppercase;
@@ -208,13 +210,13 @@
 
 .difficulty-option span {
   color: var(--gold);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
 }
 
 .difficulty-option small {
   color: var(--text-muted);
-  font-size: 7px;
+  font-size: 10px;
 }
 
 /* REWARD PREVIEW */
@@ -233,7 +235,7 @@
 .reward-preview > div:first-child span {
   display: block;
   color: var(--gold);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -338,6 +340,23 @@
 /* MOBILE */
 
 @media (max-width: 600px) {
+  .habit-modal-overlay {
+    padding: 12px;
+  }
+
+  /* 16px stops iPhone from zooming in. */
+
+  .form-group input,
+  .form-group select {
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .modal-close {
+    width: 44px;
+    height: 44px;
+  }
+
   .habit-modal {
     padding: 20px;
     border-radius: 19px;
@@ -368,5 +387,7 @@
   .modal-secondary,
   .modal-primary {
     width: 100%;
+    min-height: 46px;
+    font-size: 13px;
   }
 }

@@ -78,7 +78,7 @@
 
 @media (max-width: 700px) {
   .notices {
-    top: 72px;
+    top: calc(72px + env(safe-area-inset-top));
   }
 
   .notice {

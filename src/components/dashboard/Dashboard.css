@@ -15,7 +15,7 @@
 
 .eyebrow {
   color: var(--purple);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.6px;
   margin-bottom: 6px;
@@ -62,7 +62,7 @@
 .date-badge small {
   margin-top: 3px;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 /* HERO */
@@ -122,7 +122,7 @@
 
 .character-title {
   color: var(--gold);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.4px;
 }
@@ -137,7 +137,7 @@
   justify-content: space-between;
   margin-bottom: 7px;
   color: var(--text-secondary);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -190,7 +190,7 @@
 
 .resource small {
   color: var(--text-muted);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
 }
 
@@ -240,7 +240,7 @@
 .quick-stat span {
   margin-top: 3px;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 /* QUESTS */
@@ -335,7 +335,7 @@
 
 .progress-header span {
   color: var(--gold);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -454,7 +454,7 @@
 .streak-progress-title > div > span {
   display: block;
   color: #ff9b62;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -476,7 +476,7 @@
 
 .next-milestone span {
   color: var(--text-muted);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.8px;
 }

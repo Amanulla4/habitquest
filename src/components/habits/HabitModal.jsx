@@ -2,6 +2,8 @@ import { useState } from 'react'
 
 import './HabitModal.css'
 
+import { useEscapeKey } from '../../hooks/useEscapeKey'
+
 
 const categories = [
   'Health',
@@ -68,6 +70,9 @@ function HabitModal({
   onUpdate,
   editingHabit = null,
 }) {
+
+  useEscapeKey(onClose)
+
 
   const isEditing =
     Boolean(editingHabit)
@@ -308,6 +313,9 @@ function HabitModal({
 
       <div
         className="habit-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="habit-modal-title"
       >
 
 
@@ -328,7 +336,7 @@ function HabitModal({
             </span>
 
 
-            <h2>
+            <h2 id="habit-modal-title">
 
               {isEditing
                 ? 'Edit Habit'

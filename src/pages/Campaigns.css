@@ -154,3 +154,12 @@
 .campaign-quest.done small {
   color: var(--green);
 }
+
+@media (max-width: 700px) {
+  .campaign-actions .quest-edit,
+  .campaign-actions .quest-delete {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+}

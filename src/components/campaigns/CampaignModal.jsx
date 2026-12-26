@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import '../habits/HabitModal.css'
 import './CampaignModal.css'
+
+import { useEscapeKey } from '../../hooks/useEscapeKey'
 
 import {
   MAX_CAMPAIGN_DAYS,
@@ -65,18 +67,7 @@ function CampaignModal({
     days <= MAX_CAMPAIGN_DAYS
 
 
-  useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        onClose()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () =>
-      document.removeEventListener('keydown', handleKeyDown)
-  }, [onClose])
+  useEscapeKey(onClose)
 
 
   const toggleQuest = (questId) => {

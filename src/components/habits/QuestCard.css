@@ -94,13 +94,13 @@
 }
 
 .quest-info strong {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .quest-info span {
   margin-top: 4px;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 /* QUEST TAGS */
@@ -117,7 +117,7 @@
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-muted);
-  font-size: 7px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -160,7 +160,7 @@
 .quest-reward small {
   margin-top: 2px;
   color: var(--text-muted);
-  font-size: 7px;
+  font-size: 10px;
 }
 
 /* QUEST BUTTONS */
@@ -227,7 +227,57 @@
 
 @media (max-width: 700px) {
   .quest-card {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 44px 44px 44px;
+    align-items: center;
+    gap: 6px 10px;
     padding: 11px;
+  }
+
+  .quest-info {
+    grid-column: 2 / 5;
+    grid-row: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .quest-check {
+    grid-column: 5;
+    grid-row: 1;
+  }
+
+  .quest-reward {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    text-align: left;
+  }
+
+  .quest-reward small:last-child {
+    margin-left: 6px;
+  }
+
+  .quest-edit {
+    grid-column: 4;
+    grid-row: 2;
+  }
+
+  .quest-delete {
+    grid-column: 5;
+    grid-row: 2;
+  }
+
+  .quest-check,
+  .quest-edit,
+  .quest-delete {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .quest-tags {
+    flex-wrap: wrap;
   }
 
   .quest-icon {

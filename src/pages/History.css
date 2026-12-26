@@ -212,7 +212,7 @@
 
 .activity-day small {
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .activity-legend {
@@ -227,7 +227,7 @@
 
 .activity-legend span {
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -406,7 +406,7 @@
   border-radius: 6px;
   background: var(--bg-card-light);
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -611,11 +611,11 @@
   }
 
   .activity-day strong {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .activity-day small {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .history-day-header {
@@ -646,7 +646,7 @@
   }
 
   .history-item-meta span {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .history-item-reward {
@@ -658,7 +658,7 @@
   }
 
   .history-item-reward span {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .history-item-check {
