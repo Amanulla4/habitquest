@@ -281,48 +281,6 @@ function Dashboard() {
           <div className="resource">
 
             <span className="resource-icon">
-              ❤️
-            </span>
-
-            <div>
-
-              <small>
-                HP
-              </small>
-
-              <strong>
-                100 / 100
-              </strong>
-
-            </div>
-
-          </div>
-
-
-          <div className="resource">
-
-            <span className="resource-icon">
-              ⚡
-            </span>
-
-            <div>
-
-              <small>
-                ENERGY
-              </small>
-
-              <strong>
-                85 / 100
-              </strong>
-
-            </div>
-
-          </div>
-
-
-          <div className="resource">
-
-            <span className="resource-icon">
               🪙
             </span>
 
@@ -334,27 +292,6 @@ function Dashboard() {
 
               <strong>
                 {gold}
-              </strong>
-
-            </div>
-
-          </div>
-
-
-          <div className="resource">
-
-            <span className="resource-icon">
-              💎
-            </span>
-
-            <div>
-
-              <small>
-                GEMS
-              </small>
-
-              <strong>
-                0
               </strong>
 
             </div>
