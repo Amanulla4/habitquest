@@ -9,6 +9,7 @@ localStorage or React.
 */
 
 import { checkAchievements } from './achievements'
+import { updateCampaigns } from './campaigns'
 import { getDateKey } from './date'
 
 import {
@@ -61,6 +62,7 @@ export function createNewGame(now = new Date()) {
     lastPlayedDate: today,
     history: [],
     unlockedAchievements: [],
+    campaigns: [],
   }
 }
 
@@ -274,10 +276,61 @@ export function completeQuest(game, questId, now = new Date()) {
     })
   }
 
+  notices.push(...getProgressNotices(game, rewarded))
+
+  const settled = settleCampaigns(rewarded.game, now)
+
+  return {
+    game: settled.game,
+    notices: [...notices, ...settled.notices],
+  }
+}
+
+
+/*
+=========================================
+SETTLE CAMPAIGNS
+
+Counts today for each campaign and pays
+the bonus of those that just finished.
+=========================================
+*/
+
+export function settleCampaigns(game, now = new Date()) {
+  const { campaigns, finished } = updateCampaigns(
+    game.campaigns,
+    game.quests,
+    now
+  )
+
+  if (campaigns === game.campaigns) {
+    return { game, notices: [] }
+  }
+
+  const updated = { ...game, campaigns }
+
+  if (finished.length === 0) {
+    return { game: updated, notices: [] }
+  }
+
+  const rewarded = grantRewards(
+    updated,
+    finished.reduce(
+      (total, campaign) => total + campaign.bonusXp,
+      0
+    ),
+    0
+  )
+
   return {
     game: rewarded.game,
     notices: [
-      ...notices,
+      ...finished.map((campaign) => ({
+        type: 'milestone',
+        text:
+          campaign.icon + ' CAMPAIGN COMPLETE: ' +
+          campaign.title + '! +' + campaign.bonusXp + ' XP',
+      })),
       ...getProgressNotices(game, rewarded),
     ],
   }
@@ -354,5 +407,57 @@ export function deleteQuest(game, questId) {
   return {
     ...game,
     quests: game.quests.filter((quest) => quest.id !== questId),
+    campaigns: game.campaigns.map((campaign) =>
+      campaign.questIds.includes(questId)
+        ? {
+            ...campaign,
+            questIds: campaign.questIds.filter(
+              (id) => id !== questId
+            ),
+          }
+        : campaign
+    ),
+  }
+}
+
+
+/*
+=========================================
+CREATE / UPDATE / DELETE CAMPAIGN
+
+A new or edited campaign is settled right
+away, so linked quests that were already
+finished today count for today.
+=========================================
+*/
+
+export function createCampaign(game, campaign, now = new Date()) {
+  return settleCampaigns(
+    {
+      ...game,
+      campaigns: [...game.campaigns, campaign],
+    },
+    now
+  )
+}
+
+
+export function updateCampaign(game, updatedCampaign, now = new Date()) {
+  const campaigns = game.campaigns.map((campaign) =>
+    campaign.id === updatedCampaign.id && !campaign.completedAt
+      ? { ...campaign, ...updatedCampaign }
+      : campaign
+  )
+
+  return settleCampaigns({ ...game, campaigns }, now)
+}
+
+
+export function deleteCampaign(game, campaignId) {
+  return {
+    ...game,
+    campaigns: game.campaigns.filter(
+      (campaign) => campaign.id !== campaignId
+    ),
   }
 }

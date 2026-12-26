@@ -102,6 +102,31 @@ function migrateQuest(quest, index, history, lastPlayedDate) {
 }
 
 
+function migrateCampaign(campaign, index) {
+  const targetDays = Math.max(
+    1,
+    Math.floor(toNumber(campaign.targetDays, 7))
+  )
+
+  return {
+    ...campaign,
+    id: campaign.id ?? 'campaign-' + index,
+    icon: toText(campaign.icon, '🏰'),
+    title: toText(campaign.title, 'Campaign'),
+    description: toText(campaign.description),
+    targetDays,
+    bonusXp: toNumber(campaign.bonusXp, 0),
+    questIds: Array.isArray(campaign.questIds)
+      ? campaign.questIds
+      : [],
+    completedDays: Array.isArray(campaign.completedDays)
+      ? [...new Set(campaign.completedDays.filter(toDateKey))]
+      : [],
+    completedAt: toText(campaign.completedAt) || null,
+  }
+}
+
+
 /*
 =========================================
 MIGRATE SAVE
@@ -160,6 +185,7 @@ export function migrateSave(saved, now = new Date()) {
     lastPlayedDate,
     history,
     unlockedAchievements: [...new Set(unlockedAchievements)],
+    campaigns: toObjects(saved.campaigns).map(migrateCampaign),
   }
 }
 

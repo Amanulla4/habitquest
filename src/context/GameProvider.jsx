@@ -103,6 +103,12 @@ function GameProvider({ children }) {
       updateQuest: (quest) => send('update-quest', { quest }),
       deleteQuest: (questId) =>
         send('delete-quest', { questId }),
+      createCampaign: (campaign) =>
+        send('create-campaign', { campaign }),
+      updateCampaign: (campaign) =>
+        send('update-campaign', { campaign }),
+      deleteCampaign: (campaignId) =>
+        send('delete-campaign', { campaignId }),
       dismissNotice: (noticeId) =>
         send('dismiss-notice', { noticeId }),
     }

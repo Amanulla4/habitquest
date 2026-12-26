@@ -1,8 +1,11 @@
 import {
   completeQuest,
+  createCampaign,
   createQuest,
+  deleteCampaign,
   deleteQuest,
   prepareGameForToday,
+  updateCampaign,
   updateQuest,
 } from '../utils/game'
 
@@ -31,6 +34,15 @@ function applyAction(game, action) {
 
     case 'delete-quest':
       return { game: deleteQuest(game, action.questId) }
+
+    case 'create-campaign':
+      return createCampaign(game, action.campaign, action.now)
+
+    case 'update-campaign':
+      return updateCampaign(game, action.campaign, action.now)
+
+    case 'delete-campaign':
+      return { game: deleteCampaign(game, action.campaignId) }
 
     default:
       return { game }

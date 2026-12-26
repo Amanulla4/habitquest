@@ -1,0 +1,79 @@
+.form-group .form-label,
+.quest-picker legend {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.day-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 8px;
+}
+
+.day-option {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.day-option.selected {
+  border-color: var(--purple);
+  background: rgba(139, 77, 255, 0.2);
+  color: white;
+}
+
+.quest-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  border: none;
+}
+
+.quest-picker legend {
+  margin-bottom: 8px;
+}
+
+.quest-option {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.quest-option:has(input:checked) {
+  border-color: rgba(139, 77, 255, 0.6);
+  background: rgba(139, 77, 255, 0.14);
+}
+
+.quest-option input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--purple);
+}
+
+.quest-option strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.quest-option small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
