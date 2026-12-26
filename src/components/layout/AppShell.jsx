@@ -31,7 +31,7 @@ function AppShell({ children }) {
               to={item.path}
               end={item.path === '/'}
               className={({ isActive }) =>
-                `nav-item ${isActive ? 'active' : ''}`
+                'nav-item' + (isActive ? ' active' : '')
               }
             >
               <span className="nav-icon">{item.icon}</span>
@@ -86,7 +86,7 @@ function AppShell({ children }) {
             to={item.path}
             end={item.path === '/'}
             className={({ isActive }) =>
-              `mobile-nav-item ${isActive ? 'active' : ''}`
+              'mobile-nav-item' + (isActive ? ' active' : '')
             }
           >
             <span>{item.icon}</span>

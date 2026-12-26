@@ -1439,6 +1439,10 @@ function Dashboard() {
 
         <HabitModal
 
+          key={
+            editingHabit?.id ?? 'new'
+          }
+
           onClose={
             closeHabitModal
           }

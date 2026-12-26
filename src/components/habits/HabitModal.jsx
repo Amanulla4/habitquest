@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import './HabitModal.css'
 
@@ -74,82 +74,46 @@ function HabitModal({
 
 
   const [title, setTitle] =
-    useState('')
+    useState(
+      editingHabit?.title || ''
+    )
 
 
   const [description, setDescription] =
-    useState('')
+    useState(
+      editingHabit?.subtitle || ''
+    )
 
 
   const [icon, setIcon] =
-    useState('🎯')
+    useState(
+      editingHabit?.icon || '🎯'
+    )
 
 
   const [category, setCategory] =
-    useState('Personal')
-
-
-  const [difficulty, setDifficulty] =
-    useState('Medium')
-
-
-  const [frequency, setFrequency] =
-    useState('Daily')
-
-
-  const [error, setError] =
-    useState('')
-
-
-  /*
-  =========================================
-  LOAD HABIT INTO FORM WHEN EDITING
-  =========================================
-  */
-
-  useEffect(() => {
-
-    if (!editingHabit) {
-      return
-    }
-
-
-    setTitle(
-      editingHabit.title || ''
-    )
-
-
-    setDescription(
-      editingHabit.subtitle || ''
-    )
-
-
-    setIcon(
-      editingHabit.icon || '🎯'
-    )
-
-
-    setCategory(
-      editingHabit.category ||
+    useState(
+      editingHabit?.category ||
       'Personal'
     )
 
 
-    setDifficulty(
-      editingHabit.difficulty ||
+  const [difficulty, setDifficulty] =
+    useState(
+      editingHabit?.difficulty ||
       'Medium'
     )
 
 
-    setFrequency(
-      editingHabit.frequency ||
+  const [frequency, setFrequency] =
+    useState(
+      editingHabit?.frequency ||
       'Daily'
     )
 
 
-    setError('')
-
-  }, [editingHabit])
+  const [error, setError] =
+    useState('')
 
 
   const reward =

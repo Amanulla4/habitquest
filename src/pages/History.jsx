@@ -1,4 +1,7 @@
-import { useMemo } from 'react'
+import {
+  useMemo,
+  useState,
+} from 'react'
 
 import './History.css'
 
@@ -90,16 +93,11 @@ function getDateLabel(dateString) {
 
 function History() {
 
-  const game =
-    loadGame()
-
-
-  const history =
-    Array.isArray(
-      game?.history
+  const [history] =
+    useState(
+      () =>
+        loadGame()?.history ?? []
     )
-      ? game.history
-      : []
 
 
   /*
