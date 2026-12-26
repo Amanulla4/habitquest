@@ -9,6 +9,7 @@ import AppShell from './components/layout/AppShell'
 import Dashboard from './components/dashboard/Dashboard'
 import History from './pages/History'
 import Achievements from './pages/Achievements'
+import Quests from './pages/Quests'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <AppShell>
           <Routes>
             <Route path="/" element={<Dashboard />} />
+            <Route path="/quests" element={<Quests />} />
             <Route path="/journey" element={<History />} />
             <Route path="/character" element={<Achievements />} />
             <Route path="*" element={<NotFound />} />

@@ -1,8 +1,8 @@
-import { useState } from 'react'
-
 import './Dashboard.css'
 
-import HabitModal from '../habits/HabitModal'
+import QuestCard from '../habits/QuestCard'
+
+import { useQuestDialogs } from '../habits/useQuestDialogs'
 
 import { useGame } from '../../context/GameContext'
 
@@ -36,9 +36,6 @@ function Dashboard() {
   const {
     game,
     completeQuest,
-    createQuest,
-    updateQuest,
-    deleteQuest,
   } = useGame()
 
   const {
@@ -59,17 +56,12 @@ function Dashboard() {
     )
 
 
-  /*
-  =========================================
-  MODAL STATE
-  =========================================
-  */
-
-  const [showHabitModal, setShowHabitModal] =
-    useState(false)
-
-  const [editingHabit, setEditingHabit] =
-    useState(null)
+  const {
+    openCreate,
+    openEdit,
+    openDelete,
+    dialogs,
+  } = useQuestDialogs()
 
 
   /*
@@ -149,63 +141,6 @@ function Dashboard() {
             currentStreak
         )
       : 0
-
-
-  /*
-  =========================================
-  OPEN CREATE MODAL
-  =========================================
-  */
-
-  const openCreateHabit = () => {
-    setEditingHabit(null)
-    setShowHabitModal(true)
-  }
-
-
-  /*
-  =========================================
-  OPEN EDIT MODAL
-  =========================================
-  */
-
-  const openEditHabit = (
-    habit
-  ) => {
-    setEditingHabit(habit)
-    setShowHabitModal(true)
-  }
-
-
-  /*
-  =========================================
-  CLOSE MODAL
-  =========================================
-  */
-
-  const closeHabitModal = () => {
-    setShowHabitModal(false)
-    setEditingHabit(null)
-  }
-
-
-  /*
-  =========================================
-  DELETE HABIT
-  =========================================
-  */
-
-  const confirmDelete = (
-    questId
-  ) => {
-    if (
-      window.confirm(
-        'Delete this quest?'
-      )
-    ) {
-      deleteQuest(questId)
-    }
-  }
 
 
   /*
@@ -623,7 +558,7 @@ function Dashboard() {
           <button
             className="add-habit-button"
             onClick={
-              openCreateHabit
+              openCreate
             }
           >
             + Add Habit
@@ -643,20 +578,23 @@ function Dashboard() {
               </div>
 
               <strong>
-                No quests yet
+                {game.quests.length === 0
+                  ? 'No quests yet'
+                  : 'No quests today'}
               </strong>
 
               <span>
-                Create your first habit
-                and begin your adventure.
+                {game.quests.length === 0
+                  ? 'Create your first habit and begin your adventure.'
+                  : 'Nothing is scheduled for today. Rest, or add something new.'}
               </span>
 
               <button
                 onClick={
-                  openCreateHabit
+                  openCreate
                 }
               >
-                + Create First Quest
+                + Create Quest
               </button>
 
             </div>
@@ -666,128 +604,13 @@ function Dashboard() {
             quests.map(
               (quest) => (
 
-                <div
+                <QuestCard
                   key={quest.id}
-                  className={
-                    'quest-card' +
-                    (quest.completed
-                      ? ' completed'
-                      : '')
-                  }
-                >
-
-                  <div className="quest-icon">
-                    {quest.icon}
-                  </div>
-
-
-                  <div className="quest-info">
-
-                    <strong>
-                      {quest.title}
-                    </strong>
-
-                    <span>
-                      {quest.subtitle}
-                    </span>
-
-
-                    <div className="quest-tags">
-
-                      <small
-                        className={
-                          'difficulty-tag ' +
-                          (quest.difficulty
-                            ? quest.difficulty.toLowerCase()
-                            : '')
-                        }
-                      >
-                        {quest.difficulty ||
-                          'Normal'}
-                      </small>
-
-                      <small>
-                        {quest.category ||
-                          'Habit'}
-                      </small>
-
-                    </div>
-
-                  </div>
-
-
-                  <div className="quest-reward">
-
-                    <span>
-                      +{quest.xp}
-                    </span>
-
-                    <small>
-                      XP
-                    </small>
-
-                    <small>
-                      +{quest.gold} 🪙
-                    </small>
-
-                  </div>
-
-
-                  <button
-                    className={
-                      'quest-check' +
-                      (quest.completed
-                        ? ' checked'
-                        : '')
-                    }
-                    onClick={() =>
-                      completeQuest(
-                        quest.id
-                      )
-                    }
-                    disabled={
-                      quest.completed
-                    }
-                    aria-label={
-                      'Complete ' + quest.title
-                    }
-                  >
-                    {quest.completed
-                      ? '✓'
-                      : ''}
-                  </button>
-
-
-                  <button
-                    className="quest-edit"
-                    onClick={() =>
-                      openEditHabit(
-                        quest
-                      )
-                    }
-                    aria-label={
-                      'Edit ' + quest.title
-                    }
-                  >
-                    ✏️
-                  </button>
-
-
-                  <button
-                    className="quest-delete"
-                    onClick={() =>
-                      confirmDelete(
-                        quest.id
-                      )
-                    }
-                    aria-label={
-                      'Delete ' + quest.title
-                    }
-                  >
-                    🗑️
-                  </button>
-
-                </div>
+                  quest={quest}
+                  onComplete={completeQuest}
+                  onEdit={openEdit}
+                  onDelete={openDelete}
+                />
 
               )
             )
@@ -850,35 +673,7 @@ function Dashboard() {
       </section>
 
 
-      {/* HABIT MODAL */}
-
-      {showHabitModal && (
-
-        <HabitModal
-
-          key={
-            editingHabit?.id ?? 'new'
-          }
-
-          onClose={
-            closeHabitModal
-          }
-
-          onCreate={
-            createQuest
-          }
-
-          onUpdate={
-            updateQuest
-          }
-
-          editingHabit={
-            editingHabit
-          }
-
-        />
-
-      )}
+      {dialogs}
 
     </div>
   )

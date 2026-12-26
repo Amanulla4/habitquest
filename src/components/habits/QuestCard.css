@@ -1,0 +1,237 @@
+/* EMPTY STATE */
+
+.empty-quests {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 20px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  background: var(--bg-card);
+  text-align: center;
+}
+
+.empty-quests > div {
+  font-size: 34px;
+  margin-bottom: 4px;
+}
+
+.empty-quests strong {
+  font-size: 14px;
+}
+
+.empty-quests span {
+  color: var(--text-muted);
+  font-size: 11px;
+  max-width: 280px;
+}
+
+.empty-quests button {
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: 1px solid rgba(139, 77, 255, 0.5);
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--purple), #7040d6);
+  color: white;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.empty-quests button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(139, 77, 255, 0.3);
+}
+
+.quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.quest-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--bg-card);
+  transition: 0.2s ease;
+}
+
+.quest-card:hover {
+  border-color: rgba(139, 77, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.quest-card.completed {
+  opacity: 0.65;
+}
+
+.quest-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: var(--bg-card-light);
+  font-size: 21px;
+}
+
+.quest-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.quest-info strong,
+.quest-info span {
+  display: block;
+}
+
+.quest-info strong {
+  font-size: 12px;
+}
+
+.quest-info span {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+/* QUEST TAGS */
+
+.quest-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.quest-tags small {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.difficulty-tag.easy {
+  background: rgba(82, 213, 47, 0.14);
+  color: #7be05a;
+}
+
+.difficulty-tag.medium {
+  background: rgba(245, 184, 46, 0.14);
+  color: var(--gold);
+}
+
+.difficulty-tag.hard {
+  background: rgba(255, 80, 100, 0.14);
+  color: #ff8d9c;
+}
+
+.quest-tags .rest-tag {
+  color: var(--cyan);
+}
+
+.quest-reward {
+  text-align: right;
+}
+
+.quest-reward span,
+.quest-reward small {
+  display: block;
+}
+
+.quest-reward span {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.quest-reward small {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 7px;
+}
+
+/* QUEST BUTTONS */
+
+.quest-check {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9px;
+  background: transparent;
+  color: white;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.quest-check:not(.checked):not(:disabled):hover {
+  border-color: var(--green);
+  background: rgba(82, 213, 47, 0.12);
+  transform: scale(1.08);
+}
+
+.quest-check:disabled:not(.checked) {
+  opacity: 0.35;
+}
+
+.quest-check.checked {
+  border-color: var(--green);
+  background: var(--green);
+  color: #071006;
+}
+
+.quest-check:disabled {
+  cursor: default;
+}
+
+.quest-edit,
+.quest-delete {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: 0.18s ease;
+}
+
+.quest-edit:hover {
+  opacity: 1;
+  border-color: rgba(139, 77, 255, 0.35);
+  background: rgba(139, 77, 255, 0.12);
+  transform: scale(1.08);
+}
+
+.quest-delete:hover {
+  opacity: 1;
+  border-color: rgba(255, 80, 100, 0.35);
+  background: rgba(255, 80, 100, 0.1);
+  transform: scale(1.08);
+}
+
+@media (max-width: 700px) {
+  .quest-card {
+    padding: 11px;
+  }
+
+  .quest-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
