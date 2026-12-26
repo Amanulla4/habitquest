@@ -35,6 +35,13 @@ function applyAction(game, action) {
     case 'delete-quest':
       return { game: deleteQuest(game, action.questId) }
 
+    case 'rename-player':
+      return {
+        game: action.playerName
+          ? { ...game, playerName: action.playerName }
+          : game,
+      }
+
     case 'create-campaign':
       return createCampaign(game, action.campaign, action.now)
 

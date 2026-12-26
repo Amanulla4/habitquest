@@ -139,9 +139,16 @@
 }
 
 .settings-button {
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.settings-button:hover,
+.settings-button.active {
+  background: rgba(139, 77, 255, 0.22);
 }
 
 /* MAIN */
@@ -160,10 +167,6 @@
   background: rgba(7, 11, 28, 0.72);
 }
 
-.menu-button {
-  display: none;
-}
-
 .topbar-title {
   font-weight: 700;
 }
@@ -175,9 +178,13 @@
   gap: 12px;
 }
 
+/* Phone only: the sidebar has its own settings link. */
+
 .icon-button {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
+  display: none;
+  place-items: center;
   border: 1px solid var(--border);
   border-radius: 11px;
   background: var(--bg-card);
@@ -219,15 +226,6 @@
   .topbar {
     height: 62px;
     padding: 0 16px;
-  }
-
-  .menu-button {
-    display: block;
-    margin-right: 12px;
-    border: none;
-    background: transparent;
-    color: white;
-    font-size: 22px;
   }
 
   .topbar-title {
@@ -285,7 +283,7 @@
     background: rgba(139, 77, 255, 0.22);
   }
 
-  .currency {
-    display: none;
+  .icon-button {
+    display: grid;
   }
 }

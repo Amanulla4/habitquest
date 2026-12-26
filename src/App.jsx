@@ -11,6 +11,7 @@ import History from './pages/History'
 import Achievements from './pages/Achievements'
 import Quests from './pages/Quests'
 import Campaigns from './pages/Campaigns'
+import Settings from './pages/Settings'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
             <Route path="/campaigns" element={<Campaigns />} />
             <Route path="/journey" element={<History />} />
             <Route path="/character" element={<Achievements />} />
+            <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AppShell>

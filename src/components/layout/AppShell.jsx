@@ -60,7 +60,13 @@ function AppShell({ children }) {
               </span>
             </div>
 
-            <button className="settings-button">⚙️</button>
+            <NavLink
+              to="/settings"
+              className="settings-button"
+              aria-label="Settings"
+            >
+              ⚙️
+            </NavLink>
           </div>
         </div>
       </aside>
@@ -68,19 +74,23 @@ function AppShell({ children }) {
       {/* Main Content */}
       <main className="main-content">
         <header className="topbar">
-          <button className="menu-button">☰</button>
-
           <div className="topbar-title">
             <span>HabitQuest</span>
           </div>
 
           <div className="topbar-actions">
-            <button className="icon-button">🔔</button>
-
             <div className="currency">
               <span>🪙</span>
               <strong>{gold}</strong>
             </div>
+
+            <NavLink
+              to="/settings"
+              className="icon-button"
+              aria-label="Settings"
+            >
+              ⚙️
+            </NavLink>
           </div>
         </header>
 

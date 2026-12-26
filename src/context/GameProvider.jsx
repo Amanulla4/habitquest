@@ -13,6 +13,7 @@ import {
 } from '../utils/game'
 
 import {
+  clearSafetyCopies,
   loadGame,
   saveGame,
   subscribeToSaves,
@@ -109,6 +110,17 @@ function GameProvider({ children }) {
         send('update-campaign', { campaign }),
       deleteCampaign: (campaignId) =>
         send('delete-campaign', { campaignId }),
+      renamePlayer: (playerName) =>
+        send('rename-player', { playerName }),
+      replaceGame: (game) => send('replace-game', { game }),
+      resetGame: () => {
+        const game = createNewGame()
+
+        clearSafetyCopies()
+        send('replace-game', { game })
+
+        return game
+      },
       dismissNotice: (noticeId) =>
         send('dismiss-notice', { noticeId }),
     }

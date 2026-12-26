@@ -268,6 +268,25 @@ export function saveGame(game) {
 
 /*
 =========================================
+CLEAR SAFETY COPIES
+
+Used by reset, so old progress does not
+stay behind in the browser.
+=========================================
+*/
+
+export function clearSafetyCopies() {
+  try {
+    localStorage.removeItem(OLD_VERSION_KEY)
+    localStorage.removeItem(UNREADABLE_KEY)
+  } catch (error) {
+    console.error('Failed to clear old copies:', error)
+  }
+}
+
+
+/*
+=========================================
 LISTEN FOR SAVES FROM ANOTHER TAB
 =========================================
 */
