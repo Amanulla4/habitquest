@@ -25,7 +25,7 @@
 
 .day-option.selected {
   border-color: var(--purple);
-  background: rgba(139, 77, 255, 0.2);
+  background: rgb(var(--accent-rgb) / 0.2);
   color: white;
 }
 
@@ -55,8 +55,8 @@
 }
 
 .quest-option:has(input:checked) {
-  border-color: rgba(139, 77, 255, 0.6);
-  background: rgba(139, 77, 255, 0.14);
+  border-color: rgb(var(--accent-rgb) / 0.6);
+  background: rgb(var(--accent-rgb) / 0.14);
 }
 
 .quest-option input {

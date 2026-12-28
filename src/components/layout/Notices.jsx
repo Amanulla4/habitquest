@@ -9,7 +9,7 @@ const NOTICE_TIME = 4000
 const UNDO_TIME = 8000
 
 
-function Notice({ notice, onDismiss, onUndo }) {
+function Notice({ notice, onDismiss, onUndo, t }) {
   const time = notice.undoGame ? UNDO_TIME : NOTICE_TIME
 
   useEffect(() => {
@@ -23,11 +23,11 @@ function Notice({ notice, onDismiss, onUndo }) {
 
   return (
     <div className={'notice notice-' + notice.type}>
-      <span>{notice.text}</span>
+      <span>{t(notice.text, notice.vars)}</span>
 
       {notice.undoGame && (
         <button type="button" onClick={onUndo}>
-          Undo
+          {t('Undo')}
         </button>
       )}
     </div>
@@ -36,7 +36,7 @@ function Notice({ notice, onDismiss, onUndo }) {
 
 
 function Notices() {
-  const { notices, dismissNotice, undoQuest } = useGame()
+  const { notices, dismissNotice, undo, t } = useGame()
 
   return (
     <div className="notices" role="status">
@@ -45,7 +45,8 @@ function Notices() {
           key={notice.id}
           notice={notice}
           onDismiss={dismissNotice}
-          onUndo={undoQuest}
+          onUndo={undo}
+          t={t}
         />
       ))}
     </div>

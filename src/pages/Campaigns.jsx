@@ -7,7 +7,9 @@ import './Campaigns.css'
 import CampaignModal from '../components/campaigns/CampaignModal'
 import ConfirmDialog from '../components/common/ConfirmDialog'
 
-import { useGame } from '../context/GameContext'
+import { getQuestAction } from '../components/habits/questText'
+import { useGame, useT } from '../context/GameContext'
+import { useNow } from '../hooks/useNow'
 
 import {
   getCampaignBonusXp,
@@ -25,7 +27,12 @@ function CampaignCard({
   onEdit,
   onDelete,
 }) {
-  const now = new Date()
+  const t = useT()
+
+  const now = useNow(
+    quests.some((quest) => quest.timerStartedAt)
+  )
+
   const { daysDone, percent } = getCampaignProgress(campaign)
   const isFinished = Boolean(campaign.completedAt)
 
@@ -59,7 +66,9 @@ function CampaignCard({
               type="button"
               className="quest-edit"
               onClick={() => onEdit(campaign)}
-              aria-label={'Edit ' + campaign.title}
+              aria-label={t('Edit {title}', {
+                title: campaign.title,
+              })}
             >
               ✏️
             </button>
@@ -69,7 +78,9 @@ function CampaignCard({
             type="button"
             className="quest-delete"
             onClick={() => onDelete(campaign)}
-            aria-label={'Delete ' + campaign.title}
+            aria-label={t('Delete {title}', {
+              title: campaign.title,
+            })}
           >
             🗑️
           </button>
@@ -79,7 +90,10 @@ function CampaignCard({
 
       <div className="campaign-progress-row">
         <strong>
-          Day {daysDone} / {campaign.targetDays}
+          {t('Day {n} / {total}', {
+            n: daysDone,
+            total: campaign.targetDays,
+          })}
         </strong>
 
         <span>{percent}%</span>
@@ -88,7 +102,7 @@ function CampaignCard({
       <div
         className="campaign-bar"
         role="progressbar"
-        aria-label={campaign.title + ' progress'}
+        aria-label={campaign.title}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}
@@ -99,26 +113,31 @@ function CampaignCard({
 
       {isFinished ? (
         <p className="campaign-note done">
-          🏆 Campaign complete! +{campaign.bonusXp} XP earned.
+          {t('🏆 Campaign complete! +{xp} XP earned.', {
+            xp: campaign.bonusXp,
+          })}
         </p>
       ) : (
         <>
           <p className="campaign-note">
-            {countedToday
-              ? '✅ Today is counted.'
-              : 'Finish today\'s linked quests to count this day.'}
-            {' '}Bonus: <b>+{campaign.bonusXp} XP</b>
+            {t(
+              countedToday
+                ? '✅ Today is counted.'
+                : "Finish today's linked quests to count this day."
+            )}{' '}
+            {t('Bonus:')} <b>+{campaign.bonusXp} XP</b>
           </p>
 
           {linkedQuests.length === 0 && (
             <p className="campaign-note warning">
-              ⚠️ No quests linked. Edit the campaign to add one.
+              {t('⚠️ No quests linked. Edit the campaign to add one.')}
             </p>
           )}
 
           <div className="campaign-quests">
             {linkedQuests.map((quest) => {
               const isScheduled = isScheduledOn(quest, now)
+              const action = getQuestAction(quest, now, t)
 
               return (
                 <button
@@ -130,22 +149,20 @@ function CampaignCard({
                   }
                   disabled={quest.completed || !isScheduled}
                   onClick={() => onComplete(quest.id)}
-                  aria-label={
-                    (quest.completed
-                      ? 'Completed '
-                      : 'Complete ') + quest.title
-                  }
+                  aria-label={action.label}
                 >
                   <span>{quest.icon}</span>
 
-                  <strong>{quest.title}</strong>
+                  <strong>{t(quest.title)}</strong>
 
                   <small>
                     {quest.completed
-                      ? '✓ Done'
-                      : isScheduled
-                        ? 'Tap to complete'
-                        : 'Not today'}
+                      ? t('✓ Done')
+                      : !isScheduled
+                        ? t('Not today')
+                        : action.status
+                          ? action.symbol + ' ' + action.status
+                          : t('Tap to complete')}
                   </small>
                 </button>
               )
@@ -161,7 +178,8 @@ function CampaignCard({
 function Campaigns() {
   const {
     game,
-    completeQuest,
+    t,
+    tapQuest,
     createCampaign,
     updateCampaign,
     deleteCampaign,
@@ -203,7 +221,7 @@ function Campaigns() {
       key={campaign.id}
       campaign={campaign}
       quests={quests}
-      onComplete={completeQuest}
+      onComplete={tapQuest}
       onEdit={() => setOpen({ type: 'edit', campaign })}
       onDelete={() => setOpen({ type: 'delete', campaign })}
     />
@@ -215,12 +233,12 @@ function Campaigns() {
 
       <div className="page-header">
         <div>
-          <p className="eyebrow">LONG ADVENTURES</p>
+          <p className="eyebrow">{t('LONG ADVENTURES')}</p>
 
-          <h1>Campaigns</h1>
+          <h1>{t('Campaigns')}</h1>
 
           <p className="page-subtitle">
-            Turn daily quests into a bigger goal and earn a bonus.
+            {t('Turn daily quests into a bigger goal and earn a bonus.')}
           </p>
         </div>
 
@@ -230,7 +248,7 @@ function Campaigns() {
             className="primary-button"
             onClick={() => setOpen({ type: 'create' })}
           >
-            + New Campaign
+            {t('+ New Campaign')}
           </button>
         )}
       </div>
@@ -240,24 +258,26 @@ function Campaigns() {
         <div className="empty-quests">
           <div>🏰</div>
 
-          <strong>No campaigns yet</strong>
+          <strong>{t('No campaigns yet')}</strong>
 
           <span>
-            {quests.length === 0
-              ? 'Campaigns are built from quests. Create a quest first.'
-              : 'Pick a goal like 7 days, link your quests, and start.'}
+            {t(
+              quests.length === 0
+                ? 'Campaigns are built from quests. Create a quest first.'
+                : 'Pick a goal like 7 days, link your quests, and start.'
+            )}
           </span>
 
           {quests.length === 0 ? (
             <Link to="/quests" className="not-found-link">
-              Go to Quests
+              {t('Go to Quests')}
             </Link>
           ) : (
             <button
               type="button"
               onClick={() => setOpen({ type: 'create' })}
             >
-              + Start First Campaign
+              {t('+ Start First Campaign')}
             </button>
           )}
         </div>
@@ -271,7 +291,7 @@ function Campaigns() {
 
       {finished.length > 0 && (
         <section className="campaigns-finished">
-          <h3>Completed</h3>
+          <h3>{t('Completed')}</h3>
 
           <div className="campaign-list">
             {finished.map(renderCard)}
@@ -283,9 +303,11 @@ function Campaigns() {
       {open?.type === 'delete' && (
         <ConfirmDialog
           icon="🗑️"
-          title={'Delete "' + open.campaign.title + '"?'}
-          message="Its progress is removed. Your quests and earned XP stay."
-          confirmLabel="Delete"
+          title={t('Delete "{title}"?', {
+            title: open.campaign.title,
+          })}
+          message={t('Its progress is removed. Your quests and earned XP stay.')}
+          confirmLabel={t('Delete')}
           onCancel={close}
           onConfirm={() => {
             deleteCampaign(open.campaign.id)

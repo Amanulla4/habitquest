@@ -28,9 +28,9 @@
 .not-found-link {
   margin-top: 12px;
   padding: 12px 20px;
-  border: 1px solid rgba(139, 77, 255, 0.6);
+  border: 1px solid rgb(var(--accent-rgb) / 0.6);
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--purple), #7040d6);
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
   color: white;
   font-size: 13px;
   font-weight: 800;

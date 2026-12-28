@@ -13,3 +13,8 @@ export function useGame() {
 
   return context
 }
+
+
+export function useT() {
+  return useGame().t
+}

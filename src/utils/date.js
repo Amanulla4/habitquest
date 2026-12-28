@@ -26,6 +26,15 @@ export function getYesterdayKey(now = new Date()) {
 }
 
 
+export function addDays(dateKey, amount) {
+  const date = new Date(dateKey + 'T00:00:00')
+
+  date.setDate(date.getDate() + amount)
+
+  return getDateKey(date)
+}
+
+
 /*
 Monday of the week that contains the
 given day key.

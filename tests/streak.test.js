@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
+import { createNewGame } from '../src/utils/game'
+
 import {
-  getActiveStreak,
   getStreakBonus,
+  settleMissedDays,
   updateStreak,
 } from '../src/utils/streak'
 
@@ -36,10 +38,15 @@ describe('streak', () => {
     ).toBe(1)
   })
 
-  it('shows 0 once the streak is broken', () => {
-    expect(getActiveStreak(4, '2025-12-31', now)).toBe(4)
-    expect(getActiveStreak(4, '2025-12-30', now)).toBe(0)
-    expect(getActiveStreak(0, null, now)).toBe(0)
+  it('ends the streak after a missed day', () => {
+    const settle = (lastCompletionDate) =>
+      settleMissedDays(
+        { ...createNewGame(now), currentStreak: 4, lastCompletionDate },
+        now
+      ).currentStreak
+
+    expect(settle('2025-12-31')).toBe(4)
+    expect(settle('2025-12-30')).toBe(0)
   })
 
   it('raises the bonus with the streak', () => {

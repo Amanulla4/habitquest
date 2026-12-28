@@ -29,19 +29,19 @@
 .primary-button {
   min-height: 44px;
   padding: 11px 18px;
-  border: 1px solid rgba(139, 77, 255, 0.6);
+  border: 1px solid rgb(var(--accent-rgb) / 0.6);
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--purple), #7040d6);
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
   color: white;
   font-size: 13px;
   font-weight: 800;
-  box-shadow: 0 8px 20px rgba(139, 77, 255, 0.2);
+  box-shadow: 0 8px 20px rgb(var(--accent-rgb) / 0.2);
   transition: 0.2s ease;
 }
 
 .primary-button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 25px rgba(139, 77, 255, 0.3);
+  box-shadow: 0 10px 25px rgb(var(--accent-rgb) / 0.3);
 }
 
 /* FILTERS */
@@ -77,8 +77,8 @@
 }
 
 .filter-tab.active {
-  border-color: rgba(139, 77, 255, 0.5);
-  background: rgba(139, 77, 255, 0.24);
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  background: rgb(var(--accent-rgb) / 0.24);
   color: white;
 }
 

@@ -6,11 +6,15 @@ A habit tracker that plays like an RPG. Your habits are quests: complete them to
 
 ## Features
 
-- **Quests**: daily, weekday, weekend or weekly habits with four difficulty levels. Add, edit, delete and filter them.
-- **Undo**: a wrong tap can be undone for a few seconds.
+- **Quests**: daily, weekday, weekend, weekly or chosen days, with four difficulty levels. Finish them with one tap, a count (8 glasses) or a timer (30 minutes).
+- **Undo**: a wrong tap or purchase can be undone for a few seconds.
 - **Levels, gold and streaks**: a longer streak gives bonus XP, with milestones from 3 to 100 days.
+- **Shop**: spend gold on your own rewards, streak freezes, characters and colour themes.
+- **Weekly boss and daily chest**: quests damage the boss, and finishing the day opens a chest.
 - **Campaigns**: a goal of 2 to 365 days linked to your quests, with a one-time XP bonus.
-- **Journey and achievements**: your full quest history, 7-day activity and 10 achievements.
+- **Journey and achievements**: a month calendar, your best and weakest habits, full history and 10 achievements.
+- **Share card**: your progress as an Instagram Story image.
+- **Languages**: English, Hinglish and Hindi.
 - **Backup**: export your progress to a file and import it on another device.
 - **Works offline**: install it on your phone or computer like an app.
 
@@ -24,7 +28,11 @@ There is no account and no server. Progress is stored only in your browser, so e
 | Daily, weekday and weekend quests | Open again the next day they are scheduled |
 | Weekly quests | Open again on Monday |
 | New quests | Up to 5 quests created on the same day earn rewards that day. Any others start earning the next day |
-| Streak | Grows with at least one quest a day, and drops to 0 after a missed day |
+| Streak | Grows with at least one quest a day, and ends after a missed day. Days with no planned quest do not count as missed |
+| Streak freeze | 150 gold, up to 2. One is used by itself for each missed day |
+| Timer | Keeps running when the app is closed. One timer runs at a time |
+| Weekly boss | New every Monday. Its health is 60% of the XP your quests can give in the days left. Beating it pays 150 XP and 100 gold |
+| Daily chest | Opens once a day when every quest of the day is done. Weekly quests do not block it |
 | Campaign day | Counts when all of that day's linked quests are done. Days do not have to be in a row, and weekly quests never block a day |
 | Campaign bonus | 15 XP for each day of the goal, paid once |
 
@@ -53,12 +61,13 @@ npm run dev
 src/
   components/   Layout, quest cards, dialogs
   context/      Shared game state (one provider for the whole app)
-  pages/        Quests, Campaigns, Journey, Character, Settings
+  i18n/         Translations: add a text to dictionary.js
+  pages/        Quests, Campaigns, Shop, Journey, Character, Settings
   utils/        Game rules as pure functions, plus saving and migration
-tests/          XP, streak, undo, daily reset, campaigns, saves
+tests/          Game rules, saves and translations
 ```
 
-All rules live in `src/utils/game.js` and never touch React or `localStorage`. Saves carry a version number; older saves are upgraded in `src/utils/storage.js`, after a copy of the original is kept.
+All rules live in `src/utils` and never touch React or `localStorage`. Saves carry a version number; older saves are upgraded in `src/utils/storage.js`, after a copy of the original is kept.
 
 ## Built with
 

@@ -1,12 +1,14 @@
 import './Dashboard.css'
 
+import BossCard from './BossCard'
 import QuestCard from '../habits/QuestCard'
-
 import { useQuestDialogs } from '../habits/useQuestDialogs'
 
 import { useGame } from '../../context/GameContext'
-
+import { getLocale } from '../../i18n/translate'
+import { getChestState } from '../../utils/chest'
 import { isScheduledOn } from '../../utils/quests'
+import { getAvatarIcon } from '../../utils/shop'
 
 import {
   getLevelTitle,
@@ -19,42 +21,39 @@ import {
 } from '../../utils/streak'
 
 
+const CHEST_TEXT = {
+  locked: "Finish today's quests to open the chest.",
+  ready: 'All done! Your chest is ready.',
+  opened: 'Chest opened. Come back tomorrow!',
+}
+
+
 function getGreeting(date) {
   const hour = date.getHours()
 
   if (hour < 12) {
-    return 'Good morning'
+    return 'Good morning, {name} 👋'
   }
 
   return hour < 17
-    ? 'Good afternoon'
-    : 'Good evening'
+    ? 'Good afternoon, {name} 👋'
+    : 'Good evening, {name} 👋'
+}
+
+
+function getMilestonePercent(streak, next) {
+  if (!next) {
+    return 100
+  }
+
+  const from = getPreviousStreakMilestone(streak)?.days ?? 0
+
+  return ((streak - from) / (next.days - from)) * 100
 }
 
 
 function Dashboard() {
-  const {
-    game,
-    completeQuest,
-  } = useGame()
-
-  const {
-    playerName,
-    level,
-    xp,
-    gold,
-    currentStreak,
-    bestStreak,
-  } = game
-
-  const now = new Date()
-
-  const quests =
-    game.quests.filter(
-      (quest) =>
-        isScheduledOn(quest, now)
-    )
-
+  const { game, t, openChest } = useGame()
 
   const {
     openCreate,
@@ -63,551 +62,276 @@ function Dashboard() {
     dialogs,
   } = useQuestDialogs()
 
+  const now = new Date()
+  const locale = getLocale(game.language)
 
-  /*
-  =========================================
-  CALCULATIONS
-  =========================================
-  */
+  const quests = game.quests.filter((quest) =>
+    isScheduledOn(quest, now)
+  )
 
-  const completedQuests =
-    quests.filter(
-      (quest) =>
-        quest.completed
-    ).length
-
-  const totalQuests =
-    quests.length
+  const completedQuests = quests.filter(
+    (quest) => quest.completed
+  ).length
 
   const progress =
-    totalQuests > 0
-      ? Math.round(
-          (completedQuests /
-            totalQuests) *
-          100
-        )
+    quests.length > 0
+      ? Math.round((completedQuests / quests.length) * 100)
       : 0
 
-  const currentXpRequired =
-    getXpRequired(level)
+  const xpRequired = getXpRequired(game.level)
+  const chest = getChestState(game, now)
+  const nextMilestone = getNextStreakMilestone(game.currentStreak)
 
+  const dayText = (count) =>
+    t(count === 1 ? '{n} Day' : '{n} Days', { n: count })
 
-  /*
-  =========================================
-  STREAK MILESTONE CALCULATIONS
-  =========================================
-  */
-
-  const nextMilestone =
-    getNextStreakMilestone(
-      currentStreak
-    )
-
-  const previousMilestone =
-    getPreviousStreakMilestone(
-      currentStreak
-    )
-
-  const previousMilestoneDays =
-    previousMilestone?.days ?? 0
-
-  const nextMilestoneDays =
-    nextMilestone?.days ??
-    previousMilestoneDays
-
-  const milestoneRange =
-    nextMilestoneDays -
-    previousMilestoneDays
-
-  const milestoneProgress =
-    nextMilestone && milestoneRange > 0
-      ? Math.min(
-          100,
-          Math.max(
-            0,
-            ((currentStreak -
-              previousMilestoneDays) /
-              milestoneRange) *
-              100
-          )
-        )
-      : 100
-
-  const daysToNextMilestone =
-    nextMilestone
-      ? Math.max(
-          0,
-          nextMilestone.days -
-            currentStreak
-        )
-      : 0
-
-
-  /*
-  =========================================
-  RENDER
-  =========================================
-  */
 
   return (
     <div className="dashboard">
 
-      {/* HEADER */}
-
       <div className="dashboard-header">
-
         <div>
+          <p className="eyebrow">{t('YOUR ADVENTURE')}</p>
 
-          <p className="eyebrow">
-            YOUR ADVENTURE
-          </p>
-
-          <h2>
-            {getGreeting(now)},{' '}
-            <span>
-              {playerName}
-            </span>
-            {' '}👋
-          </h2>
+          <h2>{t(getGreeting(now), { name: game.playerName })}</h2>
 
           <p className="header-subtitle">
-            Ready to continue your journey?
+            {t('Ready to continue your journey?')}
           </p>
-
         </div>
 
-
         <div className="date-badge">
-
-          <span>
-            📅
-          </span>
+          <span>📅</span>
 
           <div>
-
             <strong>
-              {now.toLocaleDateString(
-                'en-US',
-                {
-                  weekday: 'long',
-                }
-              )}
+              {now.toLocaleDateString(locale, { weekday: 'long' })}
             </strong>
 
             <small>
-              {now.toLocaleDateString(
-                'en-US',
-                {
-                  day: 'numeric',
-                  month: 'long',
-                }
-              )}
+              {now.toLocaleDateString(locale, {
+                day: 'numeric',
+                month: 'long',
+              })}
             </small>
-
           </div>
-
         </div>
-
       </div>
 
 
-      {/* HERO */}
-
       <section className="hero-card">
-
         <div className="hero-glow" />
 
         <div className="character">
-
           <div className="character-ring">
-
             <div className="character-avatar">
-              🧙
+              {getAvatarIcon(game)}
             </div>
-
           </div>
 
-
           <div className="character-info">
-
             <span className="character-title">
-              {getLevelTitle(level).toUpperCase()}{' '}
-              ADVENTURER
+              {t(getLevelTitle(game.level))}
             </span>
 
-            <h3>
-              {playerName}
-            </h3>
+            <h3>{game.playerName}</h3>
 
             <div className="level-row">
-
+              <span>{t('Level {n}', { n: game.level })}</span>
               <span>
-                LEVEL {level}
+                {game.xp} / {xpRequired} XP
               </span>
-
-              <span>
-                {xp} / {currentXpRequired} XP
-              </span>
-
             </div>
 
-
             <div className="xp-bar">
-
               <div
                 className="xp-fill"
                 style={{
-                  width:
-                    Math.min(
-                      (xp /
-                        currentXpRequired) *
-                      100,
-                      100
-                    ) + '%',
+                  width: (game.xp / xpRequired) * 100 + '%',
                 }}
               />
-
             </div>
-
           </div>
-
         </div>
-
-
-        {/* RESOURCES */}
-
-        <div className="resources">
-
-          <div className="resource">
-
-            <span className="resource-icon">
-              🪙
-            </span>
-
-            <div>
-
-              <small>
-                GOLD
-              </small>
-
-              <strong>
-                {gold}
-              </strong>
-
-            </div>
-
-          </div>
-
-        </div>
-
       </section>
 
 
-      {/* QUICK STATS */}
-
       <div className="quick-stats">
-
         <div className="quick-stat">
-
-          <div className="quick-stat-icon">
-            🔥
-          </div>
-
+          <div className="quick-stat-icon">🔥</div>
           <div>
-
-            <strong>
-              {currentStreak}{' '}
-              {currentStreak === 1 ? 'Day' : 'Days'}
-            </strong>
-
-            <span>
-              Current Streak
-            </span>
-
+            <strong>{dayText(game.currentStreak)}</strong>
+            <span>{t('Current Streak')}</span>
           </div>
-
         </div>
 
-
         <div className="quick-stat">
-
-          <div className="quick-stat-icon">
-            ⚔️
-          </div>
-
+          <div className="quick-stat-icon">🏆</div>
           <div>
-
-            <strong>
-              {completedQuests} / {totalQuests}
-            </strong>
-
-            <span>
-              Today's Quests
-            </span>
-
+            <strong>{dayText(game.bestStreak)}</strong>
+            <span>{t('Best Streak')}</span>
           </div>
-
         </div>
 
-
         <div className="quick-stat">
-
-          <div className="quick-stat-icon">
-            🏆
-          </div>
-
+          <div className="quick-stat-icon">❄️</div>
           <div>
-
-            <strong>
-              {bestStreak}{' '}
-              {bestStreak === 1 ? 'Day' : 'Days'}
-            </strong>
-
-            <span>
-              Best Streak
-            </span>
-
+            <strong>{game.streakFreezes}</strong>
+            <span>{t('Streak Freezes')}</span>
           </div>
-
         </div>
-
       </div>
 
 
-      {/* STREAK PROGRESS */}
-
-      <section className="streak-progress-card">
-
-        <div className="streak-progress-top">
-
-          <div className="streak-progress-title">
-
-            <div className="streak-flame">
-              🔥
-            </div>
-
-            <div>
-
-              <span>
-                CURRENT STREAK
-              </span>
-
-              <strong>
-                {currentStreak} Day
-                {currentStreak !== 1
-                  ? 's'
-                  : ''}
-              </strong>
-
-            </div>
-
+      <section className="quests-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">{t('DAILY MISSIONS')}</p>
+            <h3>{t("Today's Quests")}</h3>
           </div>
 
+          <button
+            type="button"
+            className="add-habit-button"
+            onClick={openCreate}
+          >
+            {t('+ Add Habit')}
+          </button>
+        </div>
 
-          {nextMilestone && (
-            <div className="next-milestone">
-
-              <span>
-                NEXT MILESTONE
-              </span>
+        <div className="quest-list">
+          {quests.length === 0 && (
+            <div className="empty-quests">
+              <div>🗺️</div>
 
               <strong>
-                {nextMilestone.icon}{' '}
-                {nextMilestone.title}
+                {t(
+                  game.quests.length === 0
+                    ? 'No quests yet'
+                    : 'No quests today'
+                )}
               </strong>
 
+              <span>
+                {t(
+                  game.quests.length === 0
+                    ? 'Create your first habit and begin your adventure.'
+                    : 'Nothing is scheduled for today. Rest, or add something new.'
+                )}
+              </span>
+
+              <button type="button" onClick={openCreate}>
+                {t('+ Create Quest')}
+              </button>
             </div>
           )}
 
+          {quests.map((quest) => (
+            <QuestCard
+              key={quest.id}
+              quest={quest}
+              onEdit={openEdit}
+              onDelete={openDelete}
+            />
+          ))}
+        </div>
+      </section>
+
+
+      <section className={'daily-progress-card chest-' + chest}>
+        <div className="progress-icon">
+          {chest === 'opened' ? '✅' : '🎁'}
         </div>
 
+        <div className="progress-content">
+          <div className="progress-header">
+            <div>
+              <span>{t('DAILY PROGRESS')}</span>
+              <strong>{t(CHEST_TEXT[chest])}</strong>
+            </div>
+
+            <b>
+              {completedQuests} / {quests.length}
+            </b>
+          </div>
+
+          <div className="daily-progress-bar">
+            <div style={{ width: progress + '%' }} />
+          </div>
+
+          {chest === 'ready' && (
+            <button
+              type="button"
+              className="chest-button"
+              onClick={openChest}
+            >
+              {t('Open chest')}
+            </button>
+          )}
+        </div>
+      </section>
+
+
+      <BossCard />
+
+
+      <section className="streak-progress-card">
+        <div className="streak-progress-top">
+          <div className="streak-progress-title">
+            <div className="streak-flame">🔥</div>
+
+            <div>
+              <span>{t('CURRENT STREAK')}</span>
+              <strong>{dayText(game.currentStreak)}</strong>
+            </div>
+          </div>
+
+          {nextMilestone && (
+            <div className="next-milestone">
+              <span>{t('NEXT MILESTONE')}</span>
+              <strong>
+                {nextMilestone.icon} {t(nextMilestone.title)}
+              </strong>
+            </div>
+          )}
+        </div>
 
         <div className="streak-progress-bar">
-
           <div
             className="streak-progress-fill"
             style={{
               width:
-                milestoneProgress + '%',
+                getMilestonePercent(
+                  game.currentStreak,
+                  nextMilestone
+                ) + '%',
             }}
           />
-
         </div>
-
 
         <div className="streak-progress-bottom">
-
           {nextMilestone ? (
-
-            <span>
-              🔥 {daysToNextMilestone}{' '}
-              {daysToNextMilestone === 1
-                ? 'day'
-                : 'days'}{' '}
-              to{' '}
-              <strong>
-                {nextMilestone.title}
-              </strong>
-            </span>
-
-          ) : (
-
-            <span>
-              🏆 All streak milestones
-              conquered!
-            </span>
-
-          )}
-
-
-          {nextMilestone && (
-            <span>
-              Reward:{' '}
-              <strong>
-                {nextMilestone.reward}
-              </strong>
-            </span>
-          )}
-
-        </div>
-
-      </section>
-
-
-      {/* QUESTS */}
-
-      <section className="quests-section">
-
-        <div className="section-heading">
-
-          <div>
-
-            <p className="eyebrow">
-              DAILY MISSIONS
-            </p>
-
-            <h3>
-              Today's Quests
-            </h3>
-
-          </div>
-
-
-          <button
-            className="add-habit-button"
-            onClick={
-              openCreate
-            }
-          >
-            + Add Habit
-          </button>
-
-        </div>
-
-
-        <div className="quest-list">
-
-          {quests.length === 0 ? (
-
-            <div className="empty-quests">
-
-              <div>
-                🗺️
-              </div>
-
-              <strong>
-                {game.quests.length === 0
-                  ? 'No quests yet'
-                  : 'No quests today'}
-              </strong>
-
+            <>
               <span>
-                {game.quests.length === 0
-                  ? 'Create your first habit and begin your adventure.'
-                  : 'Nothing is scheduled for today. Rest, or add something new.'}
+                {t(
+                  nextMilestone.days - game.currentStreak === 1
+                    ? '🔥 {n} day to {title}'
+                    : '🔥 {n} days to {title}',
+                  {
+                    n: nextMilestone.days - game.currentStreak,
+                    title: { t: nextMilestone.title },
+                  }
+                )}
               </span>
 
-              <button
-                onClick={
-                  openCreate
-                }
-              >
-                + Create Quest
-              </button>
-
-            </div>
-
-          ) : (
-
-            quests.map(
-              (quest) => (
-
-                <QuestCard
-                  key={quest.id}
-                  quest={quest}
-                  onComplete={completeQuest}
-                  onEdit={openEdit}
-                  onDelete={openDelete}
-                />
-
-              )
-            )
-
-          )}
-
-        </div>
-
-      </section>
-
-
-      {/* DAILY PROGRESS */}
-
-      <section className="daily-progress-card">
-
-        <div className="progress-icon">
-          🏆
-        </div>
-
-
-        <div className="progress-content">
-
-          <div className="progress-header">
-
-            <div>
-
               <span>
-                DAILY PROGRESS
+                {t('Reward: {n} XP', { n: nextMilestone.xp })}
               </span>
-
-              <strong>
-                {progress === 100
-                  ? 'All quests completed! 🎉'
-                  : 'Keep going, Adventurer!'}
-              </strong>
-
-            </div>
-
-
-            <b>
-              {progress}%
-            </b>
-
-          </div>
-
-
-          <div className="daily-progress-bar">
-
-            <div
-              style={{
-                width:
-                  progress + '%',
-              }}
-            />
-
-          </div>
-
+            </>
+          ) : (
+            <span>{t('🏆 All streak milestones conquered!')}</span>
+          )}
         </div>
-
       </section>
 
 

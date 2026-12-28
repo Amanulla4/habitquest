@@ -17,7 +17,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 25px;
-  border: 1px solid rgba(139, 77, 255, 0.3);
+  border: 1px solid rgb(var(--accent-rgb) / 0.3);
   border-radius: 22px;
   background: linear-gradient(145deg, #121b40, #0b112a);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
@@ -136,9 +136,9 @@
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: rgba(139, 77, 255, 0.65);
-  background-color: rgba(139, 77, 255, 0.06);
-  box-shadow: 0 0 0 3px rgba(139, 77, 255, 0.08);
+  border-color: rgb(var(--accent-rgb) / 0.65);
+  background-color: rgb(var(--accent-rgb) / 0.06);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.08);
 }
 
 /* ICON PICKER */
@@ -160,14 +160,14 @@
 }
 
 .icon-option:hover {
-  border-color: rgba(139, 77, 255, 0.45);
+  border-color: rgb(var(--accent-rgb) / 0.45);
   transform: translateY(-2px);
 }
 
 .icon-option.selected {
   border-color: var(--purple);
-  background: rgba(139, 77, 255, 0.16);
-  box-shadow: 0 0 0 2px rgba(139, 77, 255, 0.08);
+  background: rgb(var(--accent-rgb) / 0.16);
+  box-shadow: 0 0 0 2px rgb(var(--accent-rgb) / 0.08);
 }
 
 /* DIFFICULTY */
@@ -304,15 +304,15 @@
 }
 
 .modal-primary {
-  border: 1px solid rgba(139, 77, 255, 0.6);
-  background: linear-gradient(135deg, var(--purple), #7040d6);
+  border: 1px solid rgb(var(--accent-rgb) / 0.6);
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
   color: white;
-  box-shadow: 0 8px 20px rgba(139, 77, 255, 0.2);
+  box-shadow: 0 8px 20px rgb(var(--accent-rgb) / 0.2);
 }
 
 .modal-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 25px rgba(139, 77, 255, 0.3);
+  box-shadow: 0 10px 25px rgb(var(--accent-rgb) / 0.3);
 }
 
 /* ANIMATIONS */
@@ -390,4 +390,55 @@
     min-height: 46px;
     font-size: 13px;
   }
+}
+
+/* GOAL AND WEEKDAYS */
+
+.goal-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.goal-picker .difficulty-option {
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+.goal-picker .difficulty-option strong {
+  font-size: 12px;
+}
+
+.goal-target {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.goal-target input {
+  width: 96px;
+}
+
+.form-group .goal-target label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.weekday-picker {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.weekday-picker .icon-option {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.weekday-picker .icon-option.selected {
+  color: white;
 }

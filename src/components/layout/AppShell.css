@@ -40,7 +40,7 @@
     var(--purple-dark)
   );
   font-size: 22px;
-  box-shadow: 0 8px 25px rgba(139, 77, 255, 0.3);
+  box-shadow: 0 8px 25px rgb(var(--accent-rgb) / 0.3);
 }
 
 .brand h1 {
@@ -86,10 +86,10 @@
   color: white;
   background: linear-gradient(
     135deg,
-    rgba(139, 77, 255, 0.28),
-    rgba(95, 36, 201, 0.12)
+    rgb(var(--accent-rgb) / 0.28),
+    rgb(var(--accent-rgb) / 0.12)
   );
-  border-color: rgba(139, 77, 255, 0.35);
+  border-color: rgb(var(--accent-rgb) / 0.35);
   box-shadow: inset 3px 0 0 var(--purple);
 }
 
@@ -152,7 +152,7 @@
 
 .settings-button:hover,
 .settings-button.active {
-  background: rgba(139, 77, 255, 0.22);
+  background: rgb(var(--accent-rgb) / 0.22);
 }
 
 /* MAIN */
@@ -196,7 +196,7 @@
 }
 
 .currency {
-  height: 38px;
+  height: 42px;
   padding: 0 12px;
   display: flex;
   align-items: center;
@@ -260,9 +260,10 @@
   }
 
   .mobile-nav-item {
-    min-width: 52px;
+    min-width: 0;
+    flex: 1;
     height: 54px;
-    padding: 5px;
+    padding: 5px 1px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -279,15 +280,29 @@
   }
 
   .mobile-nav-item small {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
     font-size: 10px;
   }
 
   .mobile-nav-item.active {
     color: white;
-    background: rgba(139, 77, 255, 0.22);
+    background: rgb(var(--accent-rgb) / 0.22);
   }
 
   .icon-button {
     display: grid;
+  }
+}
+
+@media (max-width: 400px) {
+  .mobile-nav {
+    padding: 7px 4px;
+  }
+
+  .mobile-nav-item small {
+    font-size: 9.5px;
+    letter-spacing: -0.2px;
   }
 }

@@ -92,7 +92,7 @@
     linear-gradient(
       135deg,
       rgba(245, 184, 46, 0.06),
-      rgba(139, 77, 255, 0.04)
+      rgb(var(--accent-rgb) / 0.04)
     );
 }
 
@@ -211,4 +211,14 @@
     padding: 14px;
   }
 
+}
+
+.share-button {
+  align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+  .share-button {
+    width: 100%;
+  }
 }

@@ -263,7 +263,7 @@ describe('undo', () => {
       type: 'complete-quest', questId, now: saturday,
     })
   const undo = (state) =>
-    gameReducer(state, { type: 'undo-quest', now: saturday })
+    gameReducer(state, { type: 'undo', now: saturday })
 
   it('takes back everything the last quest changed', () => {
     const undone = undo(complete(start, 2))

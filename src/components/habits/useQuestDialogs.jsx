@@ -17,7 +17,7 @@ the returned dialogs once in the page.
 */
 
 export function useQuestDialogs() {
-  const { createQuest, updateQuest, deleteQuest } = useGame()
+  const { t, createQuest, updateQuest, deleteQuest } = useGame()
 
   const [open, setOpen] = useState(null)
 
@@ -29,9 +29,13 @@ export function useQuestDialogs() {
     dialogs = (
       <ConfirmDialog
         icon="🗑️"
-        title={'Delete "' + open.quest.title + '"?'}
-        message="The quest is removed. XP, gold and history you already earned stay."
-        confirmLabel="Delete"
+        title={t('Delete "{title}"?', {
+          title: { t: open.quest.title },
+        })}
+        message={t(
+          'The quest is removed. XP, gold and history you already earned stay.'
+        )}
+        confirmLabel={t('Delete')}
         onCancel={close}
         onConfirm={() => {
           deleteQuest(open.quest.id)

@@ -6,6 +6,32 @@ import {
 
 /*
 =========================================
+QUEST GOALS
+
+check: one tap finishes it
+count: target is how many times
+timer: target is minutes, and progress is
+       the seconds saved before the last
+       pause
+=========================================
+*/
+
+export const GOAL_TYPES = ['check', 'count', 'timer']
+export const MAX_COUNT = 100
+export const MAX_MINUTES = 240
+
+export const QUEST_DEFAULTS = {
+  goalType: 'check',
+  target: 1,
+  days: [],
+  progress: 0,
+  progressDate: null,
+  timerStartedAt: null,
+}
+
+
+/*
+=========================================
 STARTER QUESTS
 =========================================
 */
@@ -57,7 +83,9 @@ export const initialQuests = [
     id: 4,
     icon: '💧',
     title: 'Stay Hydrated',
-    subtitle: 'Drink 2L of water',
+    subtitle: 'Drink 8 glasses of water',
+    goalType: 'count',
+    target: 8,
     category: 'Health',
     difficulty: 'Easy',
     frequency: 'Daily',
@@ -78,6 +106,10 @@ IS THE QUEST SCHEDULED FOR THIS DAY?
 export function isScheduledOn(quest, now = new Date()) {
   const day = now.getDay()
   const isWeekend = day === 0 || day === 6
+
+  if (quest.frequency === 'Custom') {
+    return quest.days.includes(day)
+  }
 
   if (quest.frequency === 'Weekdays') {
     return !isWeekend
@@ -108,21 +140,87 @@ export function isCreatedOn(quest, now = new Date()) {
 
 /*
 =========================================
-RESET QUESTS
+TIMER
 
-A completed quest opens again when its
-period is over: the next week (Monday)
-for weekly quests, the next day for
-everything else.
+The start time is saved instead of a
+running count, so a timer keeps going when
+the phone is locked or the app is closed.
 =========================================
 */
+
+export function getTimerSeconds(quest, now = new Date()) {
+  const running = quest.timerStartedAt
+    ? Math.max(0, (now - new Date(quest.timerStartedAt)) / 1000)
+    : 0
+
+  return Math.min(quest.target * 60, quest.progress + running)
+}
+
+
+export function getTimerFinish(quest) {
+  if (!quest.timerStartedAt) {
+    return null
+  }
+
+  return new Date(
+    new Date(quest.timerStartedAt).getTime() +
+      (quest.target * 60 - quest.progress) * 1000
+  )
+}
+
+
+/*
+=========================================
+RESET QUESTS
+
+A quest opens again when its period is
+over: the next week (Monday) for weekly
+quests, the next day for everything else.
+Unfinished counts and timers restart too.
+=========================================
+*/
+
+function isSamePeriod(quest, dateKey, today) {
+  if (!dateKey) {
+    return false
+  }
+
+  return quest.frequency === 'Weekly'
+    ? getWeekStartKey(dateKey) === getWeekStartKey(today)
+    : dateKey === today
+}
+
+
+const cleared = {
+  completed: false,
+  progress: 0,
+  progressDate: null,
+  timerStartedAt: null,
+}
+
 
 export function resetQuests(quests, now = new Date()) {
   const today = getDateKey(now)
 
   return quests.map((quest) => {
     if (!quest.completed) {
-      return quest
+      const hasProgress =
+        quest.progress > 0 || Boolean(quest.timerStartedAt)
+
+      if (
+        !hasProgress ||
+        isSamePeriod(quest, quest.progressDate, today)
+      ) {
+        return quest
+      }
+
+      /* A timer that runs past midnight counts for the new day. */
+
+      const finish = getTimerFinish(quest)
+
+      return finish && getDateKey(finish) >= today
+        ? quest
+        : { ...quest, ...cleared }
     }
 
     /*
@@ -134,16 +232,8 @@ export function resetQuests(quests, now = new Date()) {
       return quest
     }
 
-    const completedOn = quest.lastCompletedDate
-
-    const isSamePeriod =
-      quest.frequency === 'Weekly'
-        ? Boolean(completedOn) &&
-          getWeekStartKey(completedOn) === getWeekStartKey(today)
-        : completedOn === today
-
-    return isSamePeriod
+    return isSamePeriod(quest, quest.lastCompletedDate, today)
       ? quest
-      : { ...quest, completed: false }
+      : { ...quest, ...cleared }
   })
 }

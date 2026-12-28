@@ -1,0 +1,34 @@
+.share-modal {
+  width: min(400px, 100%);
+}
+
+.share-modal .habit-modal-header {
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.share-modal .habit-modal-header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.share-modal canvas {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(56vh, 560px);
+  margin: 0 auto;
+  border-radius: 16px;
+}
+
+.share-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.share-actions button {
+  flex: 1;
+  min-height: 46px;
+  font-size: 13px;
+}

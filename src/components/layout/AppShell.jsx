@@ -5,18 +5,21 @@ import './AppShell.css'
 import Notices from './Notices'
 
 import { useGame } from '../../context/GameContext'
+import { getAvatarIcon } from '../../utils/shop'
 import { getLevelTitle } from '../../utils/xp'
 
 const navigation = [
   { icon: '🏠', label: 'Home', path: '/' },
   { icon: '⚔️', label: 'Quests', path: '/quests' },
   { icon: '🎯', label: 'Campaigns', path: '/campaigns' },
+  { icon: '🛍️', label: 'Shop', path: '/shop' },
   { icon: '🗺️', label: 'Journey', path: '/journey' },
   { icon: '🧙', label: 'Character', path: '/character' },
 ]
 
 function AppShell({ children }) {
-  const { playerName, level, gold } = useGame().game
+  const { game, t } = useGame()
+  const { playerName, level, gold } = game
 
   return (
     <div className="app-shell">
@@ -29,7 +32,7 @@ function AppShell({ children }) {
 
           <div>
             <h1>HabitQuest</h1>
-            <span>Level up your life</span>
+            <span>{t('Level up your life')}</span>
           </div>
         </div>
 
@@ -44,26 +47,27 @@ function AppShell({ children }) {
               }
             >
               <span className="nav-icon">{item.icon}</span>
-              <span>{item.label}</span>
+              <span>{t(item.label)}</span>
             </NavLink>
           ))}
         </nav>
 
         <div className="sidebar-bottom">
           <div className="player-mini">
-            <div className="avatar">🧙</div>
+            <div className="avatar">{getAvatarIcon(game)}</div>
 
             <div className="player-info">
               <strong>{playerName}</strong>
               <span>
-                Level {level} • {getLevelTitle(level)}
+                {t('Level {n}', { n: level })} •{' '}
+                {t(getLevelTitle(level))}
               </span>
             </div>
 
             <NavLink
               to="/settings"
               className="settings-button"
-              aria-label="Settings"
+              aria-label={t('Settings')}
             >
               ⚙️
             </NavLink>
@@ -79,15 +83,19 @@ function AppShell({ children }) {
           </div>
 
           <div className="topbar-actions">
-            <div className="currency">
+            <NavLink
+              to="/shop"
+              className="currency"
+              aria-label={t('Shop, you have {n} gold', { n: gold })}
+            >
               <span>🪙</span>
               <strong>{gold}</strong>
-            </div>
+            </NavLink>
 
             <NavLink
               to="/settings"
               className="icon-button"
-              aria-label="Settings"
+              aria-label={t('Settings')}
             >
               ⚙️
             </NavLink>
@@ -111,7 +119,7 @@ function AppShell({ children }) {
             }
           >
             <span>{item.icon}</span>
-            <small>{item.label}</small>
+            <small>{t(item.label)}</small>
           </NavLink>
         ))}
       </nav>

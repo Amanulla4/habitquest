@@ -3,6 +3,8 @@ import { useState } from 'react'
 import '../habits/HabitModal.css'
 import './CampaignModal.css'
 
+import { getFrequencyText } from '../habits/questText'
+import { useT } from '../../context/GameContext'
 import { useEscapeKey } from '../../hooks/useEscapeKey'
 
 import {
@@ -36,6 +38,8 @@ function CampaignModal({
   onSave,
   onClose,
 }) {
+  const t = useT()
+
   const [title, setTitle] = useState(campaign?.title ?? '')
 
   const [description, setDescription] = useState(
@@ -87,25 +91,27 @@ function CampaignModal({
     const cleanTitle = title.trim()
 
     if (!cleanTitle) {
-      setError('Give your campaign a name first.')
+      setError(t('Give your campaign a name first.'))
       return
     }
 
     if (cleanTitle.length < 2) {
-      setError('Campaign name needs at least 2 letters.')
+      setError(t('Campaign name needs at least 2 letters.'))
       return
     }
 
     if (!isValidDays) {
       setError(
-        'Choose a goal between ' + minDays +
-        ' and ' + MAX_CAMPAIGN_DAYS + ' days.'
+        t('Choose a goal between {min} and {max}.', {
+          min: minDays,
+          max: MAX_CAMPAIGN_DAYS,
+        })
       )
       return
     }
 
     if (questIds.length === 0) {
-      setError('Link at least one quest.')
+      setError(t('Link at least one quest.'))
       return
     }
 
@@ -140,16 +146,15 @@ function CampaignModal({
         <div className="habit-modal-header">
           <div>
             <span className="eyebrow">
-              {campaign ? 'EDIT CAMPAIGN' : 'NEW CAMPAIGN'}
+              {t(campaign ? 'EDIT CAMPAIGN' : 'NEW CAMPAIGN')}
             </span>
 
             <h2 id="campaign-modal-title">
-              {campaign ? 'Edit Campaign' : 'Start a Campaign'}
+              {t(campaign ? 'Edit Campaign' : 'Start a Campaign')}
             </h2>
 
             <p>
-              A day counts when all of that day's linked quests
-              are done. Days do not have to be in a row.
+              {t("A day counts when all of that day's linked quests are done. Days do not have to be in a row.")}
             </p>
           </div>
 
@@ -157,7 +162,7 @@ function CampaignModal({
             type="button"
             className="modal-close"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('Close')}
           >
             ×
           </button>
@@ -167,7 +172,7 @@ function CampaignModal({
         <form onSubmit={handleSubmit} noValidate>
 
           <div className="form-group">
-            <label htmlFor="campaign-title">Campaign Name</label>
+            <label htmlFor="campaign-title">{t('Campaign Name')}</label>
 
             <input
               id="campaign-title"
@@ -177,7 +182,7 @@ function CampaignModal({
                 setTitle(event.target.value)
                 setError('')
               }}
-              placeholder="e.g. 30 days of fitness"
+              placeholder={t('e.g. 30 days of fitness')}
               maxLength={60}
               autoFocus
             />
@@ -186,7 +191,7 @@ function CampaignModal({
 
           <div className="form-group">
             <label htmlFor="campaign-description">
-              Why it matters
+              {t('Why it matters')}
             </label>
 
             <input
@@ -196,14 +201,14 @@ function CampaignModal({
               onChange={(event) =>
                 setDescription(event.target.value)
               }
-              placeholder="Optional"
+              placeholder={t('Optional')}
               maxLength={120}
             />
           </div>
 
 
           <div className="form-group">
-            <span className="form-label">Choose Icon</span>
+            <span className="form-label">{t('Choose Icon')}</span>
 
             <div className="icon-picker">
               {icons.map((item) => (
@@ -225,7 +230,7 @@ function CampaignModal({
 
 
           <div className="form-group">
-            <label htmlFor="campaign-days">Goal in days</label>
+            <label htmlFor="campaign-days">{t('Goal in days')}</label>
 
             <div className="day-picker">
               {dayPresets
@@ -265,7 +270,7 @@ function CampaignModal({
 
 
           <fieldset className="quest-picker">
-            <legend>Linked Quests</legend>
+            <legend>{t('Linked Quests')}</legend>
 
             {quests.map((quest) => (
               <label key={quest.id} className="quest-option">
@@ -277,9 +282,9 @@ function CampaignModal({
 
                 <span>{quest.icon}</span>
 
-                <strong>{quest.title}</strong>
+                <strong>{t(quest.title)}</strong>
 
-                <small>{quest.frequency}</small>
+                <small>{getFrequencyText(quest, t)}</small>
               </label>
             ))}
           </fieldset>
@@ -287,8 +292,8 @@ function CampaignModal({
 
           <div className="reward-preview">
             <div>
-              <span>COMPLETION BONUS</span>
-              <strong>Paid once, when you reach the goal</strong>
+              <span>{t('COMPLETION BONUS')}</span>
+              <strong>{t('Paid once, when you reach the goal')}</strong>
             </div>
 
             <div className="reward-values">
@@ -312,11 +317,11 @@ function CampaignModal({
               className="modal-secondary"
               onClick={onClose}
             >
-              Cancel
+              {t('Cancel')}
             </button>
 
             <button type="submit" className="modal-primary">
-              {campaign ? '💾 Save Changes' : '🎯 Start Campaign'}
+              {t(campaign ? '💾 Save Changes' : '🎯 Start Campaign')}
             </button>
           </div>
 

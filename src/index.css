@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap');
 
 :root {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
   color: #ffffff;
   background: #070b1c;
   font-synthesis: none;
@@ -12,8 +12,11 @@
   --bg-card: #111a3a;
   --bg-card-light: #17234a;
 
+  /* The accent colours. Themes below replace them. */
+  --accent-rgb: 139 77 255;
+  --accent-text: #b794ff;
   --purple: #8b4dff;
-  --purple-dark: #5f24c9;
+  --purple-dark: #7040d6;
   --blue: #3b82f6;
   --cyan: #22d3ee;
 
@@ -31,6 +34,38 @@
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
+}
+
+[data-theme='ocean'] {
+  --accent-rgb: 47 123 255;
+  --accent-text: #93bbff;
+  --purple: #2f7bff;
+  --purple-dark: #1b56c4;
+  --cyan: #2ee6c8;
+}
+
+[data-theme='rose'] {
+  --accent-rgb: 240 70 138;
+  --accent-text: #ff9cc4;
+  --purple: #f0468a;
+  --purple-dark: #b62a63;
+  --cyan: #ffb36b;
+}
+
+[data-theme='forest'] {
+  --accent-rgb: 31 164 99;
+  --accent-text: #83e0b0;
+  --purple: #1fa463;
+  --purple-dark: #147545;
+  --cyan: #c3e64b;
+}
+
+[data-theme='sunset'] {
+  --accent-rgb: 238 90 36;
+  --accent-text: #ffb08f;
+  --purple: #ee5a24;
+  --purple-dark: #b43d10;
+  --cyan: #ffd45a;
 }
 
 * {
@@ -51,7 +86,7 @@ body {
   background:
     radial-gradient(
       circle at 20% 0%,
-      rgba(107, 55, 220, 0.18),
+      rgb(var(--accent-rgb) / 0.18),
       transparent 35%
     ),
     radial-gradient(

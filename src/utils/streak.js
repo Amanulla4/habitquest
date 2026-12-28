@@ -1,7 +1,10 @@
 import {
+  addDays,
   getDateKey,
   getYesterdayKey,
 } from './date'
+
+import { isScheduledOn } from './quests'
 
 
 /*
@@ -112,69 +115,66 @@ export function updateStreak(
 
 /*
 =========================================
-ACTIVE STREAK
+MISSED DAYS
 
-What the streak is worth right now. It
-drops to 0 once a full day was missed.
+Runs when a new day starts. A day without
+any scheduled quest is a rest day and
+never breaks the streak. Every other
+missed day uses one streak freeze. Without
+enough freezes the streak ends, and the
+freezes are kept.
 =========================================
 */
 
-export function getActiveStreak(
-  currentStreak,
-  lastCompletionDate,
-  now = new Date()
-) {
-  const isAlive =
-    Boolean(lastCompletionDate) &&
-    lastCompletionDate >=
-      getYesterdayKey(now)
+function isRestDay(quests, dateKey) {
+  const planned = quests.filter(
+    (quest) => quest.frequency !== 'Weekly'
+  )
 
-  return isAlive ? currentStreak : 0
+  const date = new Date(dateKey + 'T12:00:00')
+
+  return (
+    planned.length > 0 &&
+    !planned.some((quest) => isScheduledOn(quest, date))
+  )
 }
 
 
-/*
-=========================================
-STREAK MESSAGE
-=========================================
-*/
+export function settleMissedDays(game, now = new Date()) {
+  const { currentStreak, lastCompletionDate } = game
+  const today = getDateKey(now)
+  const yesterday = getYesterdayKey(now)
 
-export function getStreakMessage(
-  streak
-) {
-  if (streak >= 100) {
-    return '👑 LEGENDARY! 100 DAY STREAK!'
+  if (!lastCompletionDate || currentStreak === 0) {
+    return { ...game, currentStreak: 0 }
   }
 
-  if (streak >= 60) {
-    return '💎 60 DAYS! UNSTOPPABLE!'
+  if (lastCompletionDate >= yesterday) {
+    return game
   }
 
-  if (streak >= 30) {
-    return '👑 30 DAYS! LEGENDARY STREAK!'
+  const missed = []
+
+  for (
+    let day = addDays(lastCompletionDate, 1);
+    day < today;
+    day = addDays(day, 1)
+  ) {
+    if (!isRestDay(game.quests, day)) {
+      missed.push(day)
+    }
+
+    if (missed.length > game.streakFreezes) {
+      return { ...game, currentStreak: 0 }
+    }
   }
 
-  if (streak >= 14) {
-    return '⚔️ TWO WEEKS! WARRIOR MODE!'
+  return {
+    ...game,
+    lastCompletionDate: yesterday,
+    streakFreezes: game.streakFreezes - missed.length,
+    frozenDays: [...game.frozenDays, ...missed],
   }
-
-  if (streak >= 7) {
-    return '🔥 ONE WEEK! KEEP GOING!'
-  }
-
-  if (streak >= 3) {
-    return '🔥 THREE DAYS! MOMENTUM UNLOCKED!'
-  }
-
-  if (streak === 2) {
-    return '🔥 TWO DAYS STRONG!'
-  }
-
-  if (streak === 1) {
-    return '🔥 STREAK STARTED!'
-  }
-
-  return 'Start your streak today!'
 }
 
 

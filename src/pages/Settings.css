@@ -70,6 +70,11 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
+.secondary-button.selected {
+  border-color: var(--purple);
+  background: rgb(var(--accent-rgb) / 0.24);
+}
+
 .danger-button {
   border-color: rgba(255, 80, 100, 0.45);
   background: rgba(255, 80, 100, 0.12);

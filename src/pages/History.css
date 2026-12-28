@@ -76,7 +76,7 @@
 
 .history-stat:hover {
   transform: translateY(-2px);
-  border-color: rgba(155, 89, 255, 0.35);
+  border-color: rgb(var(--accent-rgb) / 0.35);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
 }
 
@@ -111,7 +111,7 @@
 
 
 /* =========================================
-   ACTIVITY CARD (LAST 7 DAYS)
+   ACTIVITY CARD
 ========================================= */
 
 .activity-card {
@@ -134,87 +134,6 @@
   font-size: 19px;
   font-weight: 900;
 }
-
-.activity-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-}
-
-.activity-summary strong {
-  color: var(--purple);
-  font-size: 18px;
-  font-weight: 900;
-}
-
-.activity-summary span {
-  color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.activity-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 10px;
-  align-items: end;
-}
-
-.activity-day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.activity-bar-wrapper {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  width: 100%;
-  height: 90px;
-  padding: 4px 0;
-}
-
-.activity-bar {
-  position: relative;
-  width: 60%;
-  min-height: 6px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  border-radius: 8px 8px 4px 4px;
-  background: rgba(255, 255, 255, 0.08);
-  transition: height 0.3s ease;
-}
-
-.activity-day.has-activity .activity-bar {
-  background: linear-gradient(180deg, var(--purple), rgba(155, 89, 255, 0.35));
-}
-
-.activity-bar span {
-  position: absolute;
-  top: -18px;
-  color: var(--purple);
-  font-size: 10px;
-  font-weight: 900;
-}
-
-.activity-day strong {
-  color: var(--text-primary);
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.activity-day small {
-  color: var(--text-muted);
-  font-size: 11px;
-}
-
 .activity-legend {
   display: flex;
   align-items: center;
@@ -232,26 +151,6 @@
   text-transform: uppercase;
   letter-spacing: 0.4px;
 }
-
-.legend-blocks {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.legend-blocks i {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.08);
-  font-style: normal;
-}
-
-.legend-blocks i.active {
-  background: var(--purple);
-}
-
-
 /* =========================================
    TIMELINE
 ========================================= */
@@ -352,7 +251,7 @@
 .history-item:hover {
   transform: translateX(3px);
   background: var(--bg-card-light);
-  border-color: rgba(155, 89, 255, 0.28);
+  border-color: rgb(var(--accent-rgb) / 0.28);
 }
 
 
@@ -500,44 +399,9 @@
   font-size: 13px;
   line-height: 1.6;
 }
-
-.empty-decoration {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 24px;
-  opacity: 0.55;
-  font-size: 18px;
-}
-
-
 /* =========================================
    FOOTER
 ========================================= */
-
-.history-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 18px;
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.history-footer span {
-  font-size: 17px;
-}
-
-.history-footer p {
-  margin: 0;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-
 /* =========================================
    TABLET
 ========================================= */
@@ -601,23 +465,6 @@
   .activity-card {
     padding: 16px;
   }
-
-  .activity-grid {
-    gap: 6px;
-  }
-
-  .activity-bar-wrapper {
-    height: 70px;
-  }
-
-  .activity-day strong {
-    font-size: 11px;
-  }
-
-  .activity-day small {
-    font-size: 10px;
-  }
-
   .history-day-header {
     align-items: flex-start;
     flex-direction: column;
@@ -688,4 +535,160 @@
     padding: 11px;
   }
 
+}
+
+/* MONTH CALENDAR */
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.calendar-header h2 {
+  font-size: 18px;
+}
+
+.calendar-header span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.calendar-header button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-size: 22px;
+}
+
+.calendar-header button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.calendar-grid {
+  max-width: 460px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 0 auto;
+}
+
+.calendar-grid > small {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.calendar-day.strength-1 {
+  background: rgb(var(--accent-rgb) / 0.3);
+  color: white;
+}
+
+.calendar-day.strength-2 {
+  background: rgb(var(--accent-rgb) / 0.5);
+  color: white;
+}
+
+.calendar-day.strength-3 {
+  background: rgb(var(--accent-rgb) / 0.72);
+  color: white;
+}
+
+.calendar-day.strength-4 {
+  background: rgb(var(--accent-rgb));
+  color: white;
+}
+
+.calendar-day.today {
+  border-color: var(--gold);
+}
+
+.calendar-day.future {
+  opacity: 0.4;
+}
+
+.calendar-legend {
+  display: flex;
+  gap: 4px;
+}
+
+.calendar-legend i {
+  width: 14px;
+  border-radius: 4px;
+}
+
+/* HABIT SCORES */
+
+.scores-empty {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.score-list {
+  display: grid;
+  gap: 15px;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.score > span {
+  font-size: 22px;
+}
+
+.score > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.score-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.score-title small {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.score-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.score-bar div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
 }

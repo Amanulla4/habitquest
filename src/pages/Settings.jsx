@@ -6,6 +6,8 @@ import './Settings.css'
 import ConfirmDialog from '../components/common/ConfirmDialog'
 import { useGame } from '../context/GameContext'
 
+import { LANGUAGES } from '../i18n/translate'
+
 import {
   createBackup,
   getBackupFileName,
@@ -36,6 +38,8 @@ function downloadFile(name, text) {
 function Settings() {
   const {
     game,
+    t,
+    setLanguage,
     renamePlayer,
     replaceGame,
     resetGame,
@@ -106,7 +110,7 @@ function Settings() {
 
 
   const handleReset = () => {
-    setName(resetGame().playerName)
+    setName(resetGame(game.language).playerName)
     setMessage({
       type: 'success',
       text: 'Everything was reset. A new adventure begins.',
@@ -120,12 +124,12 @@ function Settings() {
 
       <div className="page-header">
         <div>
-          <p className="eyebrow">YOUR GAME</p>
+          <p className="eyebrow">{t('YOUR GAME')}</p>
 
-          <h1>Settings</h1>
+          <h1>{t('Settings')}</h1>
 
           <p className="page-subtitle">
-            Your progress is saved only in this browser.
+            {t('Your progress is saved only in this browser.')}
           </p>
         </div>
       </div>
@@ -136,18 +140,44 @@ function Settings() {
           className={'settings-message ' + message.type}
           role={message.type === 'error' ? 'alert' : 'status'}
         >
-          {message.text}
+          {t(message.text)}
         </p>
       )}
 
 
       <section className="settings-card">
-        <h2>Player name</h2>
+        <h2>{t('Language')}</h2>
+
+        <div
+          className="settings-actions"
+          role="group"
+          aria-label={t('Language')}
+        >
+          {LANGUAGES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={
+                'secondary-button' +
+                (game.language === item.id ? ' selected' : '')
+              }
+              aria-pressed={game.language === item.id}
+              onClick={() => setLanguage(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+
+      <section className="settings-card">
+        <h2>{t('Player name')}</h2>
 
         <form className="settings-name" onSubmit={handleRename}>
           <input
             type="text"
-            aria-label="Player name"
+            aria-label={t('Player name')}
             value={name}
             onChange={(event) => setName(event.target.value)}
             maxLength={24}
@@ -161,18 +191,17 @@ function Settings() {
               !cleanName || cleanName === game.playerName
             }
           >
-            Save
+            {t('Save')}
           </button>
         </form>
       </section>
 
 
       <section className="settings-card">
-        <h2>Backup</h2>
+        <h2>{t('Backup')}</h2>
 
         <p>
-          Export a file to move your progress to another device,
-          or to keep it safe if browser data is cleared.
+          {t('Export a file to move your progress to another device, or to keep it safe if browser data is cleared.')}
         </p>
 
         <div className="settings-actions">
@@ -181,7 +210,7 @@ function Settings() {
             className="secondary-button"
             onClick={handleExport}
           >
-            ⬇️ Export backup
+            {t('⬇️ Export backup')}
           </button>
 
           <button
@@ -189,14 +218,14 @@ function Settings() {
             className="secondary-button"
             onClick={() => fileInput.current.click()}
           >
-            ⬆️ Import backup
+            {t('⬆️ Import backup')}
           </button>
 
           <input
             ref={fileInput}
             type="file"
             accept=".json,application/json"
-            aria-label="Backup file"
+            aria-label={t('Backup file')}
             onChange={handleFile}
             hidden
           />
@@ -205,11 +234,10 @@ function Settings() {
 
 
       <section className="settings-card danger">
-        <h2>Reset game</h2>
+        <h2>{t('Reset game')}</h2>
 
         <p>
-          Deletes all quests, campaigns, history, XP and gold in
-          this browser.
+          {t('Deletes all quests, campaigns, history, XP and gold in this browser.')}
         </p>
 
         <div className="settings-actions">
@@ -218,7 +246,7 @@ function Settings() {
             className="danger-button"
             onClick={() => setIsResetting(true)}
           >
-            Reset everything
+            {t('Reset everything')}
           </button>
         </div>
       </section>
@@ -227,15 +255,17 @@ function Settings() {
       {pendingImport && (
         <ConfirmDialog
           icon="📦"
-          title="Replace your current game?"
-          message={
-            'The backup has ' + pendingImport.playerName +
-            ' at Level ' + pendingImport.level + ' with ' +
-            pendingImport.quests.length + ' quests and ' +
-            pendingImport.gold +
-            ' gold. Your current progress will be replaced.'
-          }
-          confirmLabel="Replace"
+          title={t('Replace your current game?')}
+          message={t(
+            'The backup has {name} at Level {level} with {quests} quests and {gold} gold. Your current progress will be replaced.',
+            {
+              name: pendingImport.playerName,
+              level: pendingImport.level,
+              quests: pendingImport.quests.length,
+              gold: pendingImport.gold,
+            }
+          )}
+          confirmLabel={t('Replace')}
           onConfirm={handleImport}
           onCancel={closeDialogs}
         />
@@ -243,13 +273,16 @@ function Settings() {
 
       {isResetting && (
         <ConfirmDialog
-          title="Reset everything?"
-          message={
-            'You will lose Level ' + game.level + ', ' +
-            game.gold + ' gold and ' + game.history.length +
-            ' history entries. This cannot be undone, so export a backup first if you may want them back.'
-          }
-          confirmLabel="Reset"
+          title={t('Reset everything?')}
+          message={t(
+            'You will lose Level {level}, {gold} gold and {history} history entries. This cannot be undone, so export a backup first if you may want them back.',
+            {
+              level: game.level,
+              gold: game.gold,
+              history: game.history.length,
+            }
+          )}
+          confirmLabel={t('Reset')}
           onConfirm={handleReset}
           onCancel={closeDialogs}
         />

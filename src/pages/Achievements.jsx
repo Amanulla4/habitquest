@@ -1,4 +1,9 @@
+import { useState } from 'react'
+
 import './Achievements.css'
+import './Quests.css'
+
+import ShareCard from '../components/share/ShareCard'
 
 import {
   ACHIEVEMENTS,
@@ -11,12 +16,16 @@ import { useGame } from '../context/GameContext'
 
 function Achievements() {
 
+  const { game, t } = useGame()
+
   const {
     history,
     unlockedAchievements,
     currentStreak,
     level,
-  } = useGame().game
+  } = game
+
+  const [isSharing, setIsSharing] = useState(false)
 
   const stats = {
     completedQuestCount:
@@ -44,16 +53,15 @@ function Achievements() {
         <div>
 
           <p className="eyebrow">
-            HALL OF FAME
+            {t('HALL OF FAME')}
           </p>
 
           <h1>
-            Achievements
+            {t('Achievements')}
           </h1>
 
           <p className="achievements-subtitle">
-            Track every milestone on your
-            adventure.
+            {t('Track every milestone on your adventure.')}
           </p>
 
         </div>
@@ -66,12 +74,25 @@ function Achievements() {
           </strong>
 
           <span>
-            Unlocked
+            {t('Unlocked')}
           </span>
 
         </div>
 
       </div>
+
+      <button
+        type="button"
+        className="primary-button share-button"
+        onClick={() => setIsSharing(true)}
+      >
+        {t('📤 Share my progress')}
+      </button>
+
+      {isSharing && (
+        <ShareCard onClose={() => setIsSharing(false)} />
+      )}
+
 
 
       {/* GRID */}
@@ -121,11 +142,11 @@ function Achievements() {
                 <div className="achievement-info">
 
                   <strong>
-                    {achievement.title}
+                    {t(achievement.title)}
                   </strong>
 
                   <span>
-                    {achievement.description}
+                    {t(achievement.description)}
                   </span>
 
 

@@ -1,12 +1,16 @@
 import { getDateKey } from './date'
+import { GOAL_TYPES, MAX_COUNT, MAX_MINUTES } from './quests'
+import { AVATARS, DEFAULT_REWARDS, MAX_FREEZES, THEMES } from './shop'
 import { calculateLevel } from './xp'
+import { LANGUAGES } from '../i18n/translate'
 
 
 const STORAGE_KEY = 'habitquest_save'
-const OLD_VERSION_KEY = 'habitquest_save_before_v2'
+const OLD_VERSION_KEY = 'habitquest_save_before_v3'
+const OLDER_VERSION_KEY = 'habitquest_save_before_v2'
 const UNREADABLE_KEY = 'habitquest_save_unreadable'
 
-export const SAVE_VERSION = 2
+export const SAVE_VERSION = 3
 
 const MAX_NUMBER = 1000000000
 
@@ -46,6 +50,20 @@ function toDateKey(value) {
 }
 
 
+function toTime(value) {
+  return typeof value === 'string' && !Number.isNaN(Date.parse(value))
+    ? value
+    : null
+}
+
+
+function toOption(value, items) {
+  return items.some((item) => item.id === value)
+    ? value
+    : items[0].id
+}
+
+
 function toObjects(value) {
   return Array.isArray(value)
     ? value.filter(
@@ -70,6 +88,59 @@ history, or from the last played day.
 =========================================
 */
 
+function migrateGoal(quest) {
+  const goalType = GOAL_TYPES.includes(quest.goalType)
+    ? quest.goalType
+    : 'check'
+
+  const limit = { check: 1, count: MAX_COUNT, timer: MAX_MINUTES }
+
+  return {
+    goalType,
+    target: Math.min(
+      limit[goalType],
+      Math.max(1, Math.floor(toNumber(quest.target, 1)))
+    ),
+    days: Array.isArray(quest.days)
+      ? [...new Set(quest.days)].filter(
+          (day) => Number.isInteger(day) && day >= 0 && day <= 6
+        )
+      : [],
+    progress: toNumber(quest.progress, 0),
+    progressDate: toDateKey(quest.progressDate),
+    timerStartedAt:
+      goalType === 'timer' ? toTime(quest.timerStartedAt) : null,
+  }
+}
+
+
+function migrateBoss(boss) {
+  if (!boss || typeof boss !== 'object' || !toDateKey(boss.week)) {
+    return null
+  }
+
+  const maxHealth = Math.max(1, toNumber(boss.maxHealth, 1))
+
+  return {
+    week: boss.week,
+    maxHealth,
+    damage: Math.min(maxHealth, toNumber(boss.damage, 0)),
+    defeated: Boolean(boss.defeated),
+  }
+}
+
+
+function migrateReward(reward, index) {
+  return {
+    id: toText(reward.id) || 'reward-' + index,
+    icon: toText(reward.icon, '🎁'),
+    title: toText(reward.title, 'Reward'),
+    price: Math.max(1, Math.floor(toNumber(reward.price, 50))),
+    timesBought: toNumber(reward.timesBought, 0),
+  }
+}
+
+
 function migrateQuest(quest, index, history, lastPlayedDate) {
   const migrated = {
     ...quest,
@@ -87,6 +158,11 @@ function migrateQuest(quest, index, history, lastPlayedDate) {
     gold: toNumber(quest.gold, 0),
     completed: Boolean(quest.completed),
     lastCompletedDate: toDateKey(quest.lastCompletedDate),
+    ...migrateGoal(quest),
+  }
+
+  if (migrated.frequency === 'Custom' && migrated.days.length === 0) {
+    migrated.frequency = 'Daily'
   }
 
   if (migrated.completed && !migrated.lastCompletedDate) {
@@ -186,6 +262,25 @@ export function migrateSave(saved, now = new Date()) {
     history,
     unlockedAchievements: [...new Set(unlockedAchievements)],
     campaigns: toObjects(saved.campaigns).map(migrateCampaign),
+    rewards: Array.isArray(saved.rewards)
+      ? toObjects(saved.rewards).map(migrateReward)
+      : DEFAULT_REWARDS,
+    streakFreezes: Math.min(
+      MAX_FREEZES,
+      Math.floor(toNumber(saved.streakFreezes, 0))
+    ),
+    frozenDays: Array.isArray(saved.frozenDays)
+      ? saved.frozenDays.filter(toDateKey)
+      : [],
+    ownedItems: Array.isArray(saved.ownedItems)
+      ? saved.ownedItems.filter((id) => typeof id === 'string')
+      : [],
+    avatar: toOption(saved.avatar, AVATARS),
+    theme: toOption(saved.theme, THEMES),
+    boss: migrateBoss(saved.boss),
+    bossesDefeated: toNumber(saved.bossesDefeated, 0),
+    chestOpenedOn: toDateKey(saved.chestOpenedOn),
+    language: toOption(saved.language, LANGUAGES),
   }
 }
 
@@ -278,6 +373,7 @@ stay behind in the browser.
 export function clearSafetyCopies() {
   try {
     localStorage.removeItem(OLD_VERSION_KEY)
+    localStorage.removeItem(OLDER_VERSION_KEY)
     localStorage.removeItem(UNREADABLE_KEY)
   } catch (error) {
     console.error('Failed to clear old copies:', error)

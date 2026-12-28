@@ -30,9 +30,9 @@
 .empty-quests button {
   margin-top: 10px;
   padding: 10px 16px;
-  border: 1px solid rgba(139, 77, 255, 0.5);
+  border: 1px solid rgb(var(--accent-rgb) / 0.5);
   border-radius: 11px;
-  background: linear-gradient(135deg, var(--purple), #7040d6);
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
   color: white;
   font-family: inherit;
   font-size: 11px;
@@ -43,7 +43,7 @@
 
 .empty-quests button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 25px rgba(139, 77, 255, 0.3);
+  box-shadow: 0 10px 25px rgb(var(--accent-rgb) / 0.3);
 }
 
 .quest-list {
@@ -64,7 +64,7 @@
 }
 
 .quest-card:hover {
-  border-color: rgba(139, 77, 255, 0.35);
+  border-color: rgb(var(--accent-rgb) / 0.35);
   transform: translateY(-1px);
 }
 
@@ -213,8 +213,8 @@
 
 .quest-edit:hover {
   opacity: 1;
-  border-color: rgba(139, 77, 255, 0.35);
-  background: rgba(139, 77, 255, 0.12);
+  border-color: rgb(var(--accent-rgb) / 0.35);
+  background: rgb(var(--accent-rgb) / 0.12);
   transform: scale(1.08);
 }
 
@@ -283,5 +283,79 @@
   .quest-icon {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* COUNT AND TIMER */
+
+.quest-card.running {
+  border-color: var(--cyan);
+}
+
+.quest-progress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.quest-progress-bar {
+  flex: 1;
+  max-width: 220px;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.quest-progress-bar div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  transition: width 0.3s ease;
+}
+
+.quest-progress b {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.quest-progress button {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 800;
+}
+
+.quest-progress button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.quest-check.count:not(.checked),
+.quest-check.timer:not(.checked) {
+  border-color: rgb(var(--accent-rgb) / 0.6);
+  background: rgb(var(--accent-rgb) / 0.18);
+  font-size: 12px;
+}
+
+.difficulty-tag.epic {
+  background: rgb(var(--accent-rgb) / 0.2);
+  color: var(--accent-text);
+}
+
+@media (max-width: 700px) {
+  .quest-progress button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .quest-check.count:not(.checked),
+  .quest-check.timer:not(.checked) {
+    font-size: 14px;
   }
 }

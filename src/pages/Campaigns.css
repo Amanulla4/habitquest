@@ -18,7 +18,7 @@
 
 .campaign-card {
   padding: 20px;
-  border: 1px solid rgba(139, 77, 255, 0.25);
+  border: 1px solid rgb(var(--accent-rgb) / 0.25);
   border-radius: 20px;
   background: linear-gradient(135deg, #121b40, #0d1430);
 }

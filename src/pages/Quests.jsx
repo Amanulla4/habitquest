@@ -27,7 +27,7 @@ function getStatus(quest, now) {
 
 
 function Quests() {
-  const { game, completeQuest } = useGame()
+  const { game, t } = useGame()
 
   const {
     openCreate,
@@ -80,12 +80,12 @@ function Quests() {
 
       <div className="page-header">
         <div>
-          <p className="eyebrow">QUEST BOARD</p>
+          <p className="eyebrow">{t('QUEST BOARD')}</p>
 
-          <h1>Quests</h1>
+          <h1>{t('Quests')}</h1>
 
           <p className="page-subtitle">
-            Every habit you are building, in one place.
+            {t('Every habit you are building, in one place.')}
           </p>
         </div>
 
@@ -94,7 +94,7 @@ function Quests() {
           className="primary-button"
           onClick={openCreate}
         >
-          + New Quest
+          {t('+ New Quest')}
         </button>
       </div>
 
@@ -104,7 +104,7 @@ function Quests() {
           <div
             className="filter-tabs"
             role="group"
-            aria-label="Filter by status"
+            aria-label={t('Filter by status')}
           >
             {STATUS_FILTERS.map((filter) => (
               <button
@@ -117,22 +117,22 @@ function Quests() {
                 aria-pressed={status === filter.id}
                 onClick={() => setStatus(filter.id)}
               >
-                {filter.label} <b>{countFor(filter.id)}</b>
+                {t(filter.label)} <b>{countFor(filter.id)}</b>
               </button>
             ))}
           </div>
 
           <select
             className="filter-select"
-            aria-label="Filter by category"
+            aria-label={t('Filter by category')}
             value={activeCategory}
             onChange={(event) => setCategory(event.target.value)}
           >
-            <option value="All">All categories</option>
+            <option value="All">{t('All categories')}</option>
 
             {categories.map((item) => (
               <option key={item} value={item}>
-                {item}
+                {t(item)}
               </option>
             ))}
           </select>
@@ -144,14 +144,14 @@ function Quests() {
         <div className="empty-quests">
           <div>🗺️</div>
 
-          <strong>No quests yet</strong>
+          <strong>{t('No quests yet')}</strong>
 
           <span>
-            Create your first habit and begin your adventure.
+            {t('Create your first habit and begin your adventure.')}
           </span>
 
           <button type="button" onClick={openCreate}>
-            + Create First Quest
+            {t('+ Create Quest')}
           </button>
         </div>
       )}
@@ -161,7 +161,7 @@ function Quests() {
         <div className="empty-quests">
           <div>🔍</div>
 
-          <strong>No quests match this filter</strong>
+          <strong>{t('No quests match this filter')}</strong>
 
           <button
             type="button"
@@ -170,7 +170,7 @@ function Quests() {
               setCategory('All')
             }}
           >
-            Show all quests
+            {t('Show all quests')}
           </button>
         </div>
       )}
@@ -183,7 +183,6 @@ function Quests() {
             quest={quest}
             isScheduled={isScheduledOn(quest, now)}
             showFrequency
-            onComplete={completeQuest}
             onEdit={openEdit}
             onDelete={openDelete}
           />

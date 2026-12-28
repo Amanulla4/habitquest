@@ -1,5 +1,6 @@
 import './ConfirmDialog.css'
 
+import { useT } from '../../context/GameContext'
 import { useEscapeKey } from '../../hooks/useEscapeKey'
 
 
@@ -11,6 +12,8 @@ function ConfirmDialog({
   onConfirm,
   onCancel,
 }) {
+  const t = useT()
+
   useEscapeKey(onCancel)
 
 
@@ -43,7 +46,7 @@ function ConfirmDialog({
             onClick={onCancel}
             autoFocus
           >
-            Cancel
+            {t('Cancel')}
           </button>
 
           <button

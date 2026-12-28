@@ -2,8 +2,12 @@ import { Link } from 'react-router-dom'
 
 import './NotFound.css'
 
+import { useT } from '../context/GameContext'
+
 
 function NotFound() {
+  const t = useT()
+
   return (
     <div className="not-found-page">
 
@@ -12,20 +16,18 @@ function NotFound() {
       </div>
 
       <h1>
-        This path is not on the map
+        {t('This path is not on the map')}
       </h1>
 
       <p>
-        The page you are looking for does not
-        exist. Head back home and pick up your
-        next quest.
+        {t('The page you are looking for does not exist.')}
       </p>
 
       <Link
         to="/"
         className="not-found-link"
       >
-        Back to Home
+        {t('Back to Home')}
       </Link>
 
     </div>

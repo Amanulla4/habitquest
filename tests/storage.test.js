@@ -105,7 +105,7 @@ describe('browser storage', () => {
     store.habitquest_save = JSON.stringify(oldSave)
     loadGame()
 
-    expect(store.habitquest_save_before_v2).toBe(
+    expect(store.habitquest_save_before_v3).toBe(
       JSON.stringify(oldSave)
     )
   })
