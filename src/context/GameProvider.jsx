@@ -100,6 +100,7 @@ function GameProvider({ children }) {
     return {
       completeQuest: (questId) =>
         send('complete-quest', { questId }),
+      undoQuest: () => send('undo-quest'),
       createQuest: (quest) => send('create-quest', { quest }),
       updateQuest: (quest) => send('update-quest', { quest }),
       deleteQuest: (questId) =>

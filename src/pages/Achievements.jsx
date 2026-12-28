@@ -5,6 +5,7 @@ import {
   getAchievementProgress,
 } from '../utils/achievements'
 
+import { countRewardedQuests } from '../utils/game'
 import { useGame } from '../context/GameContext'
 
 
@@ -19,7 +20,7 @@ function Achievements() {
 
   const stats = {
     completedQuestCount:
-      history.length,
+      countRewardedQuests(history),
     currentStreak,
     level,
   }

@@ -86,8 +86,13 @@ function CampaignModal({
 
     const cleanTitle = title.trim()
 
-    if (cleanTitle.length < 2) {
+    if (!cleanTitle) {
       setError('Give your campaign a name first.')
+      return
+    }
+
+    if (cleanTitle.length < 2) {
+      setError('Campaign name needs at least 2 letters.')
       return
     }
 

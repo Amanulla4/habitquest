@@ -25,6 +25,37 @@
   animation: noticeIn 0.3s ease;
 }
 
+.notice-undo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 8px 6px 18px;
+  pointer-events: auto;
+}
+
+.notice-undo span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice-undo button {
+  flex-shrink: 0;
+  min-width: 64px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.notice-undo button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .notice-level {
   border-color: rgba(245, 184, 46, 0.45);
   color: var(--gold);
@@ -84,5 +115,9 @@
   .notice {
     padding: 12px 16px;
     font-size: 12px;
+  }
+
+  .notice-undo {
+    padding: 4px 6px 4px 16px;
   }
 }

@@ -7,6 +7,7 @@ A habit tracker that plays like an RPG. Your habits are quests: complete them to
 ## Features
 
 - **Quests**: daily, weekday, weekend or weekly habits with four difficulty levels. Add, edit, delete and filter them.
+- **Undo**: a wrong tap can be undone for a few seconds.
 - **Levels, gold and streaks**: a longer streak gives bonus XP, with milestones from 3 to 100 days.
 - **Campaigns**: a goal of 2 to 365 days linked to your quests, with a one-time XP bonus.
 - **Journey and achievements**: your full quest history, 7-day activity and 10 achievements.
@@ -22,6 +23,7 @@ There is no account and no server. Progress is stored only in your browser, so e
 | Level up | Level 1 needs 100 XP, and every next level needs 50 more |
 | Daily, weekday and weekend quests | Open again the next day they are scheduled |
 | Weekly quests | Open again on Monday |
+| New quests | Up to 5 quests created on the same day earn rewards that day. Any others start earning the next day |
 | Streak | Grows with at least one quest a day, and drops to 0 after a missed day |
 | Campaign day | Counts when all of that day's linked quests are done. Days do not have to be in a row, and weekly quests never block a day |
 | Campaign bonus | 15 XP for each day of the goal, paid once |
@@ -53,7 +55,7 @@ src/
   context/      Shared game state (one provider for the whole app)
   pages/        Quests, Campaigns, Journey, Character, Settings
   utils/        Game rules as pure functions, plus saving and migration
-tests/          XP, streak, daily reset, campaigns, saves
+tests/          XP, streak, undo, daily reset, campaigns, saves
 ```
 
 All rules live in `src/utils/game.js` and never touch React or `localStorage`. Saves carry a version number; older saves are upgraded in `src/utils/storage.js`, after a copy of the original is kept.

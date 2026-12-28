@@ -13,8 +13,8 @@ import { updateCampaigns } from './campaigns'
 import { getDateKey } from './date'
 
 import {
-  earnedFromCompleted,
   initialQuests,
+  isCreatedOn,
   isScheduledOn,
   resetQuests,
 } from './quests'
@@ -28,7 +28,17 @@ import {
   updateStreak,
 } from './streak'
 
-import { calculateLevel, addXp } from './xp'
+import { addXp } from './xp'
+
+
+/*
+Quests created today can pay this many
+rewards per day. Without a limit, creating,
+completing and deleting a quest would earn
+endless XP and gold.
+*/
+
+export const NEW_QUEST_REWARDS_PER_DAY = 5
 
 
 /*
@@ -42,20 +52,16 @@ export function createNewGame(now = new Date()) {
 
   const quests = initialQuests.map((quest) => ({
     ...quest,
-    lastCompletedDate: quest.completed ? today : null,
+    lastCompletedDate: null,
   }))
-
-  const progress = calculateLevel(
-    earnedFromCompleted(quests, 'xp')
-  )
 
   return {
     version: SAVE_VERSION,
     playerName: 'Adventurer',
     quests,
-    level: progress.level,
-    xp: progress.xp,
-    gold: earnedFromCompleted(quests, 'gold'),
+    level: 1,
+    xp: 0,
+    gold: 0,
     currentStreak: 0,
     bestStreak: 0,
     lastCompletionDate: null,
@@ -100,11 +106,41 @@ export function prepareGameForToday(game, now = new Date()) {
 =========================================
 ADD HISTORY ENTRY
 
-One entry per quest per day.
+One entry per quest per day. The history
+outlives a deleted quest, so it is also
+what the new quest limit is counted from.
 =========================================
 */
 
-export function addHistoryEntry(history, quest, now = new Date()) {
+export function countRewardedQuests(history) {
+  return history.filter((entry) => entry.rewarded !== false).length
+}
+
+
+function hasRewardLeft(game, quest, now) {
+  if (!isCreatedOn(quest, now)) {
+    return true
+  }
+
+  const today = getDateKey(now)
+
+  const paidToday = game.history.filter(
+    (entry) =>
+      entry.date === today &&
+      entry.isNewQuest &&
+      entry.rewarded !== false
+  ).length
+
+  return paidToday < NEW_QUEST_REWARDS_PER_DAY
+}
+
+
+export function addHistoryEntry(
+  history,
+  quest,
+  now = new Date(),
+  rewarded = true
+) {
   const today = getDateKey(now)
 
   const alreadyExists = history.some(
@@ -123,8 +159,10 @@ export function addHistoryEntry(history, quest, now = new Date()) {
       icon: quest.icon,
       category: quest.category,
       difficulty: quest.difficulty,
-      xp: quest.xp,
-      gold: quest.gold,
+      xp: rewarded ? quest.xp : 0,
+      gold: rewarded ? quest.gold : 0,
+      rewarded,
+      isNewQuest: isCreatedOn(quest, now),
       date: today,
       completedAt: now.toISOString(),
     },
@@ -162,7 +200,7 @@ export function grantRewards(game, xp, gold) {
     }
 
     const newlyUnlocked = checkAchievements({
-      completedQuestCount: next.history.length,
+      completedQuestCount: countRewardedQuests(next.history),
       currentStreak: next.currentStreak,
       level: next.level,
       unlockedAchievements: next.unlockedAchievements,
@@ -213,6 +251,10 @@ export function completeQuest(game, questId, now = new Date()) {
     return { game, notices: [] }
   }
 
+  const rewarded = hasRewardLeft(game, quest, now)
+  const questXp = rewarded ? quest.xp : 0
+  const questGold = rewarded ? quest.gold : 0
+
   const streak = updateStreak(
     game.currentStreak,
     game.lastCompletionDate,
@@ -224,7 +266,7 @@ export function completeQuest(game, questId, now = new Date()) {
 
   const streakBonusXp = streakIncreased
     ? Math.round(
-        quest.xp * (getStreakBonus(streak.currentStreak) - 1)
+        questXp * (getStreakBonus(streak.currentStreak) - 1)
       )
     : 0
 
@@ -243,19 +285,29 @@ export function completeQuest(game, questId, now = new Date()) {
           }
         : item
     ),
-    history: addHistoryEntry(game.history, quest, now),
+    history: addHistoryEntry(game.history, quest, now, rewarded),
     currentStreak: streak.currentStreak,
     lastCompletionDate: streak.lastCompletionDate,
     bestStreak: Math.max(game.bestStreak, streak.currentStreak),
   }
 
-  const rewarded = grantRewards(
+  const result = grantRewards(
     completed,
-    quest.xp + streakBonusXp + (milestone ? milestone.xp : 0),
-    quest.gold
+    questXp + streakBonusXp + (milestone ? milestone.xp : 0),
+    questGold
   )
 
   const notices = []
+
+  if (!rewarded) {
+    notices.push({
+      type: 'limit',
+      text:
+        'Only ' + NEW_QUEST_REWARDS_PER_DAY +
+        ' new quests a day earn rewards. ' +
+        'This one starts paying tomorrow.',
+    })
+  }
 
   if (milestone) {
     notices.push({
@@ -276,9 +328,9 @@ export function completeQuest(game, questId, now = new Date()) {
     })
   }
 
-  notices.push(...getProgressNotices(game, rewarded))
+  notices.push(...getProgressNotices(game, result))
 
-  const settled = settleCampaigns(rewarded.game, now)
+  const settled = settleCampaigns(result.game, now)
 
   return {
     game: settled.game,

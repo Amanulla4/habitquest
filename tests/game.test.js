@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
+import { gameReducer } from '../src/context/gameReducer'
+
 import {
+  NEW_QUEST_REWARDS_PER_DAY,
   completeQuest,
   createCampaign,
   createNewGame,
+  createQuest,
   deleteQuest,
   prepareGameForToday,
   updateCampaign,
@@ -38,14 +42,12 @@ function withFrequency(frequency) {
 
 
 describe('new game', () => {
-  it('derives XP and gold from the completed starter quests', () => {
+  it('starts from zero with every quest open', () => {
     const game = createNewGame(saturday)
-    const done = game.quests.filter((quest) => quest.completed)
-    const sum = (key) =>
-      done.reduce((total, quest) => total + quest[key], 0)
 
-    expect(getTotalXp(game)).toBe(sum('xp'))
-    expect(game.gold).toBe(sum('gold'))
+    expect(getTotalXp(game)).toBe(0)
+    expect(game.gold).toBe(0)
+    expect(game.quests.some((quest) => quest.completed)).toBe(false)
   })
 })
 
@@ -184,5 +186,105 @@ describe('campaigns', () => {
     expect(
       deleteQuest(start(), 2).campaigns[0].questIds
     ).toEqual([4])
+  })
+})
+
+
+describe('new quest reward limit', () => {
+  const newQuest = (id, now) => ({
+    id,
+    title: 'Quest ' + id,
+    frequency: 'Daily',
+    xp: 10,
+    gold: 5,
+    completed: false,
+    createdAt: now.toISOString(),
+  })
+
+  const farm = (game, times, now) => {
+    let next = game
+
+    for (let index = 0; index < times; index++) {
+      const id = 'new-' + index
+
+      next = createQuest(next, newQuest(id, now))
+      next = completeQuest(next, id, now).game
+      next = deleteQuest(next, id)
+    }
+
+    return next
+  }
+
+  it('stops paying for create, complete and delete', () => {
+    const atLimit = farm(
+      createNewGame(saturday), NEW_QUEST_REWARDS_PER_DAY, saturday
+    )
+    const extra = createQuest(atLimit, newQuest('extra', saturday))
+    const { game, notices } = completeQuest(extra, 'extra', saturday)
+
+    expect(getTotalXp(game)).toBe(getTotalXp(atLimit))
+    expect(game.gold).toBe(atLimit.gold)
+    expect(game.quests.at(-1).completed).toBe(true)
+    expect(notices[0].type).toBe('limit')
+
+    /* Unpaid quests do not count for Quest Warrior (10). */
+    expect(
+      farm(createNewGame(saturday), 12, saturday)
+        .unlockedAchievements
+    ).not.toContain('quest-warrior')
+  })
+
+  it('still pays older quests, and the new one tomorrow', () => {
+    const atLimit = farm(
+      createNewGame(saturday), NEW_QUEST_REWARDS_PER_DAY, saturday
+    )
+
+    expect(
+      completeQuest(atLimit, 2, saturday).game.gold
+    ).toBe(atLimit.gold + 15)
+
+    const waiting = createQuest(atLimit, newQuest('extra', saturday))
+
+    expect(
+      completeQuest(waiting, 'extra', sunday).game.gold
+    ).toBe(waiting.gold + 5)
+  })
+})
+
+
+describe('undo', () => {
+  const start = {
+    game: createNewGame(saturday),
+    notices: [],
+    nextNoticeId: 1,
+  }
+  const complete = (state, questId) =>
+    gameReducer(state, {
+      type: 'complete-quest', questId, now: saturday,
+    })
+  const undo = (state) =>
+    gameReducer(state, { type: 'undo-quest', now: saturday })
+
+  it('takes back everything the last quest changed', () => {
+    const undone = undo(complete(start, 2))
+
+    expect(undone.game).toEqual(start.game)
+    expect(undone.notices).toEqual([])
+  })
+
+  it('only reaches back one quest', () => {
+    const one = complete(start, 2)
+    const undone = undo(complete(one, 3))
+
+    expect(undone.game).toEqual(one.game)
+    expect(undo(undone)).toBe(undone)
+  })
+
+  it('is gone after another change', () => {
+    const renamed = gameReducer(complete(start, 2), {
+      type: 'rename-player', playerName: 'Hero', now: saturday,
+    })
+
+    expect(undo(renamed)).toBe(renamed)
   })
 })

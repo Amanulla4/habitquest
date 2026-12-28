@@ -13,15 +13,15 @@ STARTER QUESTS
 export const initialQuests = [
   {
     id: 1,
-    icon: '💻',
-    title: 'Master React',
-    subtitle: 'Code for 60 minutes',
+    icon: '🧠',
+    title: 'Learn Something New',
+    subtitle: 'Study or practise for 60 minutes',
     category: 'Learning',
     difficulty: 'Hard',
     frequency: 'Daily',
     xp: 50,
     gold: 25,
-    completed: true,
+    completed: false,
     isDaily: true,
   },
 
@@ -71,19 +71,6 @@ export const initialQuests = [
 
 /*
 =========================================
-DERIVE STARTING TOTALS
-=========================================
-*/
-
-export function earnedFromCompleted(quests, key) {
-  return quests
-    .filter((quest) => quest.completed)
-    .reduce((total, quest) => total + quest[key], 0)
-}
-
-
-/*
-=========================================
 IS THE QUEST SCHEDULED FOR THIS DAY?
 =========================================
 */
@@ -101,6 +88,21 @@ export function isScheduledOn(quest, now = new Date()) {
   }
 
   return true
+}
+
+
+/*
+=========================================
+WAS THE QUEST CREATED TODAY?
+=========================================
+*/
+
+export function isCreatedOn(quest, now = new Date()) {
+  if (!quest.createdAt) {
+    return false
+  }
+
+  return getDateKey(new Date(quest.createdAt)) === getDateKey(now)
 }
 
 

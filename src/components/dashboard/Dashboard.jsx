@@ -316,7 +316,8 @@ function Dashboard() {
           <div>
 
             <strong>
-              {currentStreak} Day
+              {currentStreak}{' '}
+              {currentStreak === 1 ? 'Day' : 'Days'}
             </strong>
 
             <span>
@@ -358,7 +359,8 @@ function Dashboard() {
           <div>
 
             <strong>
-              {bestStreak} Days
+              {bestStreak}{' '}
+              {bestStreak === 1 ? 'Day' : 'Days'}
             </strong>
 
             <span>
@@ -442,11 +444,10 @@ function Dashboard() {
               {daysToNextMilestone === 1
                 ? 'day'
                 : 'days'}{' '}
-              until{' '}
+              to{' '}
               <strong>
-                {nextMilestone.days}
-              </strong>{' '}
-              days
+                {nextMilestone.title}
+              </strong>
             </span>
 
           ) : (
