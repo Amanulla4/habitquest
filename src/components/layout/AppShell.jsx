@@ -17,6 +17,13 @@ const navigation = [
   { icon: '🧙', label: 'Character', path: '/character' },
 ]
 
+/* On phones these are icons at the top. */
+
+const sidebarOnly = [
+  { icon: '👥', label: 'Friends', path: '/friends' },
+  { icon: '☁️', label: 'Account', path: '/account' },
+]
+
 function AppShell({ children }) {
   const { game, t } = useGame()
   const { playerName, level, gold } = game
@@ -37,7 +44,7 @@ function AppShell({ children }) {
         </div>
 
         <nav className="sidebar-nav">
-          {navigation.map((item) => (
+          {[...navigation, ...sidebarOnly].map((item) => (
             <NavLink
               key={item.label}
               to={item.path}
@@ -90,6 +97,14 @@ function AppShell({ children }) {
             >
               <span>🪙</span>
               <strong>{gold}</strong>
+            </NavLink>
+
+            <NavLink
+              to="/friends"
+              className="icon-button"
+              aria-label={t('Friends')}
+            >
+              👥
             </NavLink>
 
             <NavLink

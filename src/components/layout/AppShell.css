@@ -232,6 +232,10 @@
     padding: env(safe-area-inset-top) 16px 0;
   }
 
+  .topbar-actions {
+    gap: 8px;
+  }
+
   .topbar-title {
     font-size: 14px;
   }

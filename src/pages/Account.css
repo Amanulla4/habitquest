@@ -1,0 +1,125 @@
+.text-link {
+  color: var(--accent-text);
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.settings-actions a {
+  display: inline-grid;
+  place-items: center;
+}
+
+.primary-button.wide {
+  width: 100%;
+}
+
+.time-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-primary);
+  color-scheme: dark;
+  font-size: 16px;
+}
+
+/* FRIENDS */
+
+.leaderboard {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.leaderboard li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 64px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--bg-card);
+}
+
+.leaderboard li.me {
+  border-color: var(--purple);
+  background: rgb(var(--accent-rgb) / 0.16);
+}
+
+.leaderboard b {
+  width: 26px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.leader-avatar {
+  font-size: 28px;
+}
+
+.leaderboard div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.leaderboard strong,
+.leaderboard small {
+  display: block;
+}
+
+.leaderboard strong {
+  font-size: 14px;
+}
+
+.leaderboard small {
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.leaderboard em {
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.leaderboard .quest-delete {
+  width: 44px;
+  height: 44px;
+  color: var(--text-secondary);
+}
+
+.settings-card .friend-code {
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* WHICH GAME TO KEEP */
+
+.sync-choice button {
+  width: 100%;
+  min-height: 60px;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.5);
+  border-radius: 14px;
+  background: rgb(var(--accent-rgb) / 0.14);
+  color: var(--text-primary);
+}
+
+.sync-choice strong,
+.sync-choice span {
+  display: block;
+}
+
+.sync-choice span {
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}

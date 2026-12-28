@@ -18,7 +18,9 @@ A habit tracker that plays like an RPG. Your habits are quests: complete them to
 - **Backup**: export your progress to a file and import it on another device.
 - **Works offline**: install it on your phone or computer like an app.
 
-There is no account and no server. Progress is stored only in your browser, so export a backup before clearing browser data.
+- **Optional account**: sync between devices, daily reminders, and a weekly ranking with friends.
+
+Without an account, progress is stored only in your browser, so export a backup before clearing browser data.
 
 ## Rules
 
@@ -69,6 +71,14 @@ tests/          Game rules, saves and translations
 
 All rules live in `src/utils` and never touch React or `localStorage`. Saves carry a version number; older saves are upgraded in `src/utils/storage.js`, after a copy of the original is kept.
 
+## Online features
+
+The database, its access rules and the reminder function are in `supabase/`. Players can only read their own rows, and every change goes through a checked database function.
+
+- **Sync** (`src/cloud/`): the game always runs from the device. When two devices changed it, `merge.js` combines both.
+- **Ranking**: the server counts weekly XP itself from the quest history, with at most 500 XP a day.
+- **Reminders**: the database calls `send-reminders` every 5 minutes. It makes its own push keys on the first run.
+
 ## Built with
 
-React, React Router, Vite, plain CSS, Vitest and vite-plugin-pwa. Deployed on Vercel: every push to `main` goes live.
+React, React Router, Vite, plain CSS, Vitest and vite-plugin-pwa. Supabase for accounts. Deployed on Vercel: every push to `main` goes live.

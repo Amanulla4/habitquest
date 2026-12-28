@@ -1274,4 +1274,360 @@ export const dictionary = {
     'Novice',
     'नौसिखिया',
   ],
+  'Notifications are blocked for HabitQuest. Allow them in your browser settings, then come back.': [
+    'HabitQuest ke notifications band hain. Browser settings mein allow karo, phir wapas aao.',
+    'HabitQuest की सूचनाएँ बंद हैं। ब्राउज़र सेटिंग में अनुमति दें, फिर वापस आएँ।',
+  ],
+  'On iPhone, first tap Share, then Add to Home Screen, and open HabitQuest from there.': [
+    'iPhone par pehle Share, phir Add to Home Screen dabao, aur HabitQuest wahin se kholo.',
+    'iPhone पर पहले Share, फिर Add to Home Screen दबाएँ, और HabitQuest वहीं से खोलें।',
+  ],
+  'This browser cannot show notifications.': [
+    'Yeh browser notifications nahi dikha sakta.',
+    'यह ब्राउज़र सूचनाएँ नहीं दिखा सकता।',
+  ],
+  'Reminder is on. You only get it when quests are still open.': [
+    'Reminder on hai. Tabhi aayega jab quests baaki hon.',
+    'रिमाइंडर चालू है। यह तभी आएगा जब क्वेस्ट बाकी हों।',
+  ],
+  'Reminder is off.': [
+    'Reminder off hai.',
+    'रिमाइंडर बंद है।',
+  ],
+  'That did not work. Please try again.': [
+    'Nahi hua. Phir se try karo.',
+    'यह नहीं हुआ। फिर से कोशिश करें।',
+  ],
+  'Daily reminder': [
+    'Roz ka reminder',
+    'रोज़ का रिमाइंडर',
+  ],
+  'A notification at this time, only when quests are still open.': [
+    'Is time par notification, sirf jab quests baaki hon.',
+    'इस समय पर सूचना, सिर्फ़ जब क्वेस्ट बाकी हों।',
+  ],
+  'Reminder time': [
+    'Reminder ka time',
+    'रिमाइंडर का समय',
+  ],
+  'Save time': [
+    'Time save karo',
+    'समय सेव करें',
+  ],
+  'Turn on': [
+    'On karo',
+    'चालू करें',
+  ],
+  'Turn off': [
+    'Off karo',
+    'बंद करें',
+  ],
+  'Too many emails right now. Please try again in an hour.': [
+    'Abhi bahut zyada emails ho gaye. Ek ghante baad try karo.',
+    'अभी बहुत ज़्यादा ईमेल हो गए। एक घंटे बाद कोशिश करें।',
+  ],
+  'That did not work. Check the address and try again.': [
+    'Nahi hua. Email check karke phir try karo.',
+    'यह नहीं हुआ। ईमेल जाँचकर फिर कोशिश करें।',
+  ],
+  'You are offline. Connect and try again.': [
+    'Tum offline ho. Internet on karke try karo.',
+    'आप ऑफ़लाइन हैं। इंटरनेट चालू करके कोशिश करें।',
+  ],
+  'Sign in': [
+    'Sign in karo',
+    'साइन इन करें',
+  ],
+  'Keep your progress safe, play on phone and laptop, get reminders and compete with friends. Everything on this device stays.': [
+    'Progress safe rakho, phone aur laptop dono par khelo, reminder pao aur dosto se muqabla karo. Is device ka sab kuch rahega.',
+    'प्रगति सुरक्षित रखें, फ़ोन और लैपटॉप दोनों पर खेलें, रिमाइंडर पाएँ और दोस्तों से मुकाबला करें। इस डिवाइस का सब कुछ बना रहेगा।',
+  ],
+  'Continue with Google': [
+    'Google se continue karo',
+    'Google से जारी रखें',
+  ],
+  'Link sent to {email}. Open it on this device to sign in. Check spam too.': [
+    '{email} par link bhej diya. Isi device par kholo. Spam bhi dekh lena.',
+    '{email} पर लिंक भेज दिया है। इसी डिवाइस पर खोलें। स्पैम भी देख लें।',
+  ],
+  'Email': [
+    'Email',
+    'ईमेल',
+  ],
+  'Send sign-in link': [
+    'Sign-in link bhejo',
+    'साइन इन लिंक भेजें',
+  ],
+  'What is stored? Read the privacy page': [
+    'Kya store hota hai? Privacy page padho',
+    'क्या सेव होता है? गोपनीयता पेज पढ़ें',
+  ],
+  'Use the account': [
+    'Account wala rakho',
+    'अकाउंट वाला रखें',
+  ],
+  'Use this device': [
+    'Is device wala rakho',
+    'इस डिवाइस वाला रखें',
+  ],
+  'Which progress do you want to keep?': [
+    'Kaunsi progress rakhni hai?',
+    'कौन सी प्रगति रखनी है?',
+  ],
+  'Your account and this device have different games. The other one is replaced.': [
+    'Account aur is device ka game alag hai. Dusra wala hat jayega.',
+    'अकाउंट और इस डिवाइस का गेम अलग है। दूसरा वाला हट जाएगा।',
+  ],
+  'Level {level} · {quests} quests done · {gold} 🪙': [
+    'Level {level} · {quests} quests pure · {gold} 🪙',
+    'लेवल {level} · {quests} क्वेस्ट पूरे · {gold} 🪙',
+  ],
+  'Friends': [
+    'Dost',
+    'दोस्त',
+  ],
+  'Account': [
+    'Account',
+    'अकाउंट',
+  ],
+  '🔄 Syncing...': [
+    '🔄 Sync ho raha hai...',
+    '🔄 सिंक हो रहा है...',
+  ],
+  '✅ Your progress is saved in your account.': [
+    '✅ Progress account mein save hai.',
+    '✅ आपकी प्रगति अकाउंट में सेव है।',
+  ],
+  '📴 Offline. Changes are sent when you are back online.': [
+    '📴 Offline. Online aate hi changes chale jayenge.',
+    '📴 ऑफ़लाइन। ऑनलाइन आते ही बदलाव भेज दिए जाएँगे।',
+  ],
+  '⚠️ Could not sync. Your progress is safe on this device.': [
+    '⚠️ Sync nahi hua. Progress is device par safe hai.',
+    '⚠️ सिंक नहीं हुआ। आपकी प्रगति इस डिवाइस पर सुरक्षित है।',
+  ],
+  '🔄 Waiting for your choice.': [
+    '🔄 Tumhare jawab ka intezaar hai.',
+    '🔄 आपके चुनाव का इंतज़ार है।',
+  ],
+  'The account was not deleted. Please try again.': [
+    'Account delete nahi hua. Phir se try karo.',
+    'अकाउंट नहीं हटा। फिर से कोशिश करें।',
+  ],
+  'ONLINE': [
+    'ONLINE',
+    'ऑनलाइन',
+  ],
+  'Optional. HabitQuest also works without an account.': [
+    'Zaroori nahi. HabitQuest bina account ke bhi chalta hai.',
+    'ज़रूरी नहीं। HabitQuest बिना अकाउंट के भी चलता है।',
+  ],
+  'Loading...': [
+    'Load ho raha hai...',
+    'लोड हो रहा है...',
+  ],
+  '👥 Friends': [
+    '👥 Dost',
+    '👥 दोस्त',
+  ],
+  'Sync now': [
+    'Abhi sync karo',
+    'अभी सिंक करें',
+  ],
+  'Sign out': [
+    'Sign out karo',
+    'साइन आउट करें',
+  ],
+  'Delete my account': [
+    'Mera account delete karo',
+    'मेरा अकाउंट हटाएँ',
+  ],
+  'Removes your email, saved progress, friends and reminders from the server. The game on this device stays.': [
+    'Server se email, progress, dost aur reminder hat jayenge. Is device ka game rahega.',
+    'सर्वर से ईमेल, प्रगति, दोस्त और रिमाइंडर हट जाएँगे। इस डिवाइस का गेम बना रहेगा।',
+  ],
+  'Privacy': [
+    'Privacy',
+    'गोपनीयता',
+  ],
+  'Delete your account?': [
+    'Account delete karein?',
+    'अकाउंट हटाएँ?',
+  ],
+  'This cannot be undone. Other devices keep their own copy of the game.': [
+    'Yeh wapas nahi aayega. Dusre devices par unki copy rahegi.',
+    'यह वापस नहीं आएगा। दूसरे डिवाइस पर उनकी कॉपी बनी रहेगी।',
+  ],
+  'Friend added!': [
+    'Dost jud gaya!',
+    'दोस्त जुड़ गया!',
+  ],
+  'No player has this code. Check it and try again.': [
+    'Yeh code kisi ka nahi hai. Check karke phir try karo.',
+    'यह कोड किसी का नहीं है। जाँचकर फिर कोशिश करें।',
+  ],
+  'This is your own code.': [
+    'Yeh tumhara hi code hai.',
+    'यह आपका ही कोड है।',
+  ],
+  'Your progress is not synced yet. Try again in a moment.': [
+    'Progress abhi sync nahi hui. Thodi der mein try karo.',
+    'प्रगति अभी सिंक नहीं हुई। थोड़ी देर में कोशिश करें।',
+  ],
+  'The friend list is full (100).': [
+    'Friend list full hai (100).',
+    'दोस्तों की सूची भर गई है (100)।',
+  ],
+  'That did not work. Check your internet and try again.': [
+    'Nahi hua. Internet check karke phir try karo.',
+    'यह नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।',
+  ],
+  'Join me on HabitQuest! My friend code: {code}': [
+    'HabitQuest par mere saath khelo! Mera friend code: {code}',
+    'HabitQuest पर मेरे साथ खेलें! मेरा दोस्त कोड: {code}',
+  ],
+  'Invite link copied.': [
+    'Invite link copy ho gaya.',
+    'न्योते का लिंक कॉपी हो गया।',
+  ],
+  'THIS WEEK': [
+    'IS HAFTE',
+    'इस हफ़्ते',
+  ],
+  'Most XP from quests by Sunday night wins.': [
+    'Sunday raat tak quests se sabse zyada XP wala jeetega.',
+    'रविवार रात तक क्वेस्ट से सबसे ज़्यादा XP वाला जीतेगा।',
+  ],
+  'Play with friends': [
+    'Dosto ke saath khelo',
+    'दोस्तों के साथ खेलें',
+  ],
+  'You have an invite! Sign in, then open the invite link again to add your friend.': [
+    'Tumhe invite mila hai! Sign in karo, phir invite link dobara kholo.',
+    'आपको न्योता मिला है! साइन इन करें, फिर न्योते का लिंक दोबारा खोलें।',
+  ],
+  'Sign in to get your friend code and see the weekly ranking.': [
+    'Sign in karo, friend code aur hafte ki ranking dekho.',
+    'साइन इन करें, दोस्त कोड पाएँ और हफ़्ते की रैंकिंग देखें।',
+  ],
+  'Remove {name}': [
+    '{name} ko hatao',
+    '{name} को हटाएँ',
+  ],
+  'Add a friend': [
+    'Dost jodo',
+    'दोस्त जोड़ें',
+  ],
+  'Friend code': [
+    'Friend code',
+    'दोस्त कोड',
+  ],
+  'Add': [
+    'Jodo',
+    'जोड़ें',
+  ],
+  'you': [
+    'tum',
+    'आप',
+  ],
+  'Your friend code': [
+    'Tumhara friend code',
+    'आपका दोस्त कोड',
+  ],
+  'Anyone with this code can add you and see your name, level, streak and weekly XP. They never see your quests.': [
+    'Jiske paas yeh code hai woh tumhe jod sakta hai aur naam, level, streak aur hafte ka XP dekh sakta hai. Quests kabhi nahi dikhte.',
+    'जिसके पास यह कोड है वह आपको जोड़ सकता है और नाम, लेवल, स्ट्रीक और हफ़्ते का XP देख सकता है। क्वेस्ट कभी नहीं दिखते।',
+  ],
+  '📤 Invite a friend': [
+    '📤 Dost ko bulao',
+    '📤 दोस्त को बुलाएँ',
+  ],
+  'Remove {name}?': [
+    '{name} ko hata dein?',
+    '{name} को हटाएँ?',
+  ],
+  'You will no longer see each other in the ranking.': [
+    'Tum dono ek dusre ko ranking mein nahi dekhoge.',
+    'आप दोनों एक-दूसरे को रैंकिंग में नहीं देखेंगे।',
+  ],
+  'Remove': [
+    'Hatao',
+    'हटाएँ',
+  ],
+  'Without an account': [
+    'Bina account ke',
+    'बिना अकाउंट के',
+  ],
+  'Your game is stored only in this browser. The people behind HabitQuest cannot see it.': [
+    'Game sirf isi browser mein store hota hai. HabitQuest banane wale use nahi dekh sakte.',
+    'गेम सिर्फ़ इसी ब्राउज़र में सेव होता है। HabitQuest बनाने वाले उसे नहीं देख सकते।',
+  ],
+  'With an account': [
+    'Account ke saath',
+    'अकाउंट के साथ',
+  ],
+  'We store your email address and your game: player name, quests, campaigns, rewards, history, XP and gold. If you turn on reminders, we also store the time, your time zone and the notification address of your device.': [
+    'Hum tumhara email aur game store karte hain: player ka naam, quests, campaigns, rewards, history, XP aur gold. Reminder on karne par time, time zone aur device ka notification address bhi store hota hai.',
+    'हम आपका ईमेल और गेम सेव करते हैं: खिलाड़ी का नाम, क्वेस्ट, अभियान, इनाम, इतिहास, XP और गोल्ड। रिमाइंडर चालू करने पर समय, टाइम ज़ोन और डिवाइस का सूचना पता भी सेव होता है।',
+  ],
+  'What friends see': [
+    'Dost kya dekhte hain',
+    'दोस्त क्या देखते हैं',
+  ],
+  'Your player name, character, level, streak and XP of this week. Never your email or your quests.': [
+    'Player ka naam, character, level, streak aur is hafte ka XP. Email ya quests kabhi nahi.',
+    'खिलाड़ी का नाम, किरदार, लेवल, स्ट्रीक और इस हफ़्ते का XP। ईमेल या क्वेस्ट कभी नहीं।',
+  ],
+  'Where it is stored': [
+    'Kahan store hota hai',
+    'कहाँ सेव होता है',
+  ],
+  'On servers of Supabase in Mumbai, India. The website runs on Vercel. Fonts come from Google Fonts, and notifications go through Google, Apple, Microsoft or Mozilla.': [
+    'Mumbai, India mein Supabase ke servers par. Website Vercel par chalti hai. Fonts Google Fonts se aate hain, aur notifications Google, Apple, Microsoft ya Mozilla ke zariye jaate hain.',
+    'मुंबई, भारत में Supabase के सर्वर पर। वेबसाइट Vercel पर चलती है। फ़ॉन्ट Google Fonts से आते हैं, और सूचनाएँ Google, Apple, Microsoft या Mozilla के ज़रिए जाती हैं।',
+  ],
+  'What we do not do': [
+    'Hum kya nahi karte',
+    'हम क्या नहीं करते',
+  ],
+  'No ads, no tracking, and your data is never sold.': [
+    'Koi ads nahi, koi tracking nahi, aur data kabhi becha nahi jata.',
+    'कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं, और डेटा कभी बेचा नहीं जाता।',
+  ],
+  'Delete your data': [
+    'Apna data hatao',
+    'अपना डेटा हटाएँ',
+  ],
+  'Open Account and tap Delete my account. Your data is removed from the live database at once. The copy in your browser goes away with Settings, Reset everything.': [
+    'Account kholo aur Mera account delete karo dabao. Live database se data turant hat jata hai. Browser ki copy Settings mein Sab reset karo se hatti hai.',
+    'अकाउंट खोलें और मेरा अकाउंट हटाएँ दबाएँ। चालू डेटाबेस से डेटा तुरंत हट जाता है। ब्राउज़र की कॉपी सेटिंग में सब रीसेट करें से हटती है।',
+  ],
+  'Last changed: 28 December 2026': [
+    'Last change: 28 December 2026',
+    'आखिरी बदलाव: 28 दिसंबर 2026',
+  ],
+  'Questions': [
+    'Sawaal',
+    'सवाल',
+  ],
+  'Ask on GitHub': [
+    'GitHub par pucho',
+    'GitHub पर पूछें',
+  ],
+  'Your progress is saved here and in your account.': [
+    'Progress yahan aur account mein save hai.',
+    'आपकी प्रगति यहाँ और अकाउंट में सेव है।',
+  ],
+  'Sign in to sync your devices, get reminders and play with friends.': [
+    'Sign in karo: devices sync, reminders aur dosto ke saath khel.',
+    'साइन इन करें: डिवाइस सिंक करें, रिमाइंडर पाएँ और दोस्तों के साथ खेलें।',
+  ],
+  'Open account': [
+    'Account kholo',
+    'अकाउंट खोलें',
+  ],
+  'Deletes all quests, campaigns, history, XP and gold, also in your account.': [
+    'Saare quests, campaigns, history, XP aur gold hat jayenge, account se bhi.',
+    'सभी क्वेस्ट, अभियान, इतिहास, XP और गोल्ड मिट जाएँगे, अकाउंट से भी।',
+  ],
 }

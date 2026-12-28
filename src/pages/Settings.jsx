@@ -1,9 +1,12 @@
 import { useCallback, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 import './Quests.css'
 import './Settings.css'
+import './Account.css'
 
 import ConfirmDialog from '../components/common/ConfirmDialog'
+import { useCloud } from '../context/CloudContext'
 import { useGame } from '../context/GameContext'
 
 import { LANGUAGES } from '../i18n/translate'
@@ -44,6 +47,8 @@ function Settings() {
     replaceGame,
     resetGame,
   } = useGame()
+
+  const { user } = useCloud()
 
   const fileInput = useRef(null)
 
@@ -129,7 +134,11 @@ function Settings() {
           <h1>{t('Settings')}</h1>
 
           <p className="page-subtitle">
-            {t('Your progress is saved only in this browser.')}
+            {t(
+              user
+                ? 'Your progress is saved here and in your account.'
+                : 'Your progress is saved only in this browser.'
+            )}
           </p>
         </div>
       </div>
@@ -143,6 +152,22 @@ function Settings() {
           {t(message.text)}
         </p>
       )}
+
+
+      <section className="settings-card">
+        <h2>{t('Account')}</h2>
+
+        <p>
+          {user?.email ??
+            t('Sign in to sync your devices, get reminders and play with friends.')}
+        </p>
+
+        <div className="settings-actions">
+          <Link to="/account" className="primary-button">
+            {t(user ? 'Open account' : 'Sign in')}
+          </Link>
+        </div>
+      </section>
 
 
       <section className="settings-card">
@@ -237,7 +262,11 @@ function Settings() {
         <h2>{t('Reset game')}</h2>
 
         <p>
-          {t('Deletes all quests, campaigns, history, XP and gold in this browser.')}
+          {t(
+            user
+              ? 'Deletes all quests, campaigns, history, XP and gold, also in your account.'
+              : 'Deletes all quests, campaigns, history, XP and gold in this browser.'
+          )}
         </p>
 
         <div className="settings-actions">
